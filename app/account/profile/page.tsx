@@ -4,7 +4,6 @@ import PageHeader from 'components/Atoms/Containers/PageHeader'
 import UserProfileView from './UserProfileView'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 
-export const dynamic = 'force-dynamic' // disable cache
 export default async function Page() {
   return (
     <>

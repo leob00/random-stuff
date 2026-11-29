@@ -5,9 +5,16 @@ import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 import Seo from 'components/Organizms/Seo'
 import StocksPage from './StocksPage'
 import StockMarketPageContextMenu from 'components/Molecules/Menus/StockMarketPageContextMenu'
+import { getCompanyLookup } from 'app/serverActions/qln/stockActions'
+import { connection } from 'next/server'
 
-//export const dynamic = 'force-dynamic' // disable cache
+const getData = async () => {
+  const result = getCompanyLookup()
+  return result
+}
 export default async function Page() {
+  await connection()
+  const lookupData = await getData()
   return (
     <>
       <Seo pageTitle='Stocks' />
@@ -16,7 +23,7 @@ export default async function Page() {
       </PageHeader>
       <Box>
         <Suspense fallback={<ComponentLoader />}>
-          <StocksPage />
+          <StocksPage lookupData={lookupData} />
         </Suspense>
       </Box>
     </>

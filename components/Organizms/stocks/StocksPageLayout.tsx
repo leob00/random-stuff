@@ -3,7 +3,7 @@ import { StockQuote } from 'lib/backend/api/models/zModels'
 import { CategoryType, UserProfile } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { TabInfo } from 'components/Atoms/Buttons/TabButtonList'
 import { Box } from '@mui/material'
-import { getLatestQuotes } from 'lib/backend/api/qln/qlnApi'
+import { getLatestQuotes, QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { searchDynamoItemsByCategory } from 'lib/backend/csr/nextApiWrapper'
 import { mutate } from 'swr'
 import CommunityStocksRecentLayout from 'components/Organizms/stocks/CommunityStocksRecentLayout'
@@ -45,7 +45,7 @@ const tabs: TabInfo[] = [
 ]
 const searchedStocksKey: CategoryType = 'searched-stocks'
 
-const StocksPageLayout = ({ userProfile }: { userProfile: UserProfile | null }) => {
+const StocksPageLayout = ({ userProfile, lookupData }: { userProfile: UserProfile | null; lookupData: QuoteLookup[] }) => {
   const [selectedTab, setSelectedTab] = useState<TabInfo>(tabs[0])
   const mutakeKey = userProfile ? `searched-stocks-user[${userProfile.username}]` : searchedStocksKey
   const dataFn = async () => {
@@ -110,7 +110,7 @@ const StocksPageLayout = ({ userProfile }: { userProfile: UserProfile | null }) 
     <>
       {!searchedQuote && (
         <Box py={2}>
-          <StockSearch onSymbolSelected={handleSelectQuote} clearOnSelect showAdvSearch />
+          <StockSearch lookupData={lookupData} onSymbolSelected={handleSelectQuote} clearOnSelect showAdvSearch />
         </Box>
       )}
       {isLoading && <ComponentLoader />}
@@ -131,12 +131,12 @@ const StocksPageLayout = ({ userProfile }: { userProfile: UserProfile | null }) 
             <Box display={'flex'} gap={1} flexWrap={'wrap'} justifyContent={{ xs: 'center', md: 'unset' }} pt={4}>
               <Box>
                 <BorderedBox>
-                  <TopMoversSummary userProfile={userProfile} showCompanyName />
+                  <TopMoversSummary lookupData={lookupData} userProfile={userProfile} showCompanyName />
                 </BorderedBox>
               </Box>
               <Box>
                 <BorderedBox>
-                  <VolumeLeadersSummary userProfile={userProfile} showCompanyName />
+                  <VolumeLeadersSummary lookupData={lookupData} userProfile={userProfile} showCompanyName />
                 </BorderedBox>
               </Box>
             </Box>

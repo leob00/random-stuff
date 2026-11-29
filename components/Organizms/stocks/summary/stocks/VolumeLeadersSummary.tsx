@@ -1,7 +1,7 @@
 'use client'
 import { StockQuote } from 'lib/backend/api/models/zModels'
 import { useEffect } from 'react'
-import { serverGetFetch } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, serverGetFetch } from 'lib/backend/api/qln/qlnApi'
 import { sleep } from 'lib/util/timers'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import { usePolling } from 'hooks/usePolling'
@@ -11,7 +11,15 @@ import StockListSummary from './StockListSummary'
 import { getRandomInteger } from 'lib/util/numberUtil'
 import { useRouter } from 'next/navigation'
 
-const VolumeLeadersSummary = ({ userProfile, showCompanyName = false }: { userProfile: UserProfile | null; showCompanyName?: boolean }) => {
+const VolumeLeadersSummary = ({
+  lookupData,
+  userProfile,
+  showCompanyName = false,
+}: {
+  lookupData: QuoteLookup[]
+  userProfile: UserProfile | null
+  showCompanyName?: boolean
+}) => {
   const mutateKey = 'stock-market-summary-volume-leaders'
   const { pollCounter } = usePolling(1000 * 360) // 3 minutes
   const router = useRouter()
@@ -40,6 +48,7 @@ const VolumeLeadersSummary = ({ userProfile, showCompanyName = false }: { userPr
 
   return (
     <StockListSummary
+      lookupData={lookupData}
       userProfile={userProfile}
       data={data}
       title='Volume Leaders'

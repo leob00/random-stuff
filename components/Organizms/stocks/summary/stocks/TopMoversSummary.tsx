@@ -2,7 +2,7 @@
 import { StockQuote } from 'lib/backend/api/models/zModels'
 import { useEffect } from 'react'
 import { StockAdvancedSearchFilter } from '../../advanced-search/advancedSearchFilter'
-import { executeStockAdvancedSearch } from 'lib/backend/api/qln/qlnApi'
+import { executeStockAdvancedSearch, QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { sleep } from 'lib/util/timers'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import { usePolling } from 'hooks/usePolling'
@@ -13,7 +13,15 @@ import { getRandomInteger } from 'lib/util/numberUtil'
 import { orderBy } from 'lodash'
 import { useRouter } from 'next/navigation'
 
-const TopMoversSummary = ({ userProfile, showCompanyName = true }: { userProfile: UserProfile | null; showCompanyName?: boolean }) => {
+const TopMoversSummary = ({
+  lookupData,
+  userProfile,
+  showCompanyName = true,
+}: {
+  lookupData: QuoteLookup[]
+  userProfile: UserProfile | null
+  showCompanyName?: boolean
+}) => {
   const mutateKey = 'stock-market-summary-top-movers'
   const { pollCounter } = usePolling(1000 * 360) // 3 minutes
   const router = useRouter()
@@ -51,6 +59,7 @@ const TopMoversSummary = ({ userProfile, showCompanyName = true }: { userProfile
 
   return (
     <StockListSummary
+      lookupData={lookupData}
       userProfile={userProfile}
       data={data}
       title='Top Movers'

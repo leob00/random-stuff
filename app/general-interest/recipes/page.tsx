@@ -12,6 +12,8 @@ import { DropdownItem } from 'lib/models/dropdown'
 import { sortArray } from 'lib/util/collections'
 import { getUtcNow } from 'lib/util/dateUtil'
 import { shuffle, take } from 'lodash'
+import { cacheLife } from 'next/cache'
+import { connection } from 'next/server'
 
 interface RecipesLayoutModel {
   autoComplete: DropdownItem[]
@@ -29,6 +31,7 @@ export async function getAllRecipes() {
 }
 
 export default async function RecipesPage() {
+  await connection()
   const allItems = await getAllRecipes()
   const statsRep = await getItem(siteStatsKey)
   const stats = JSON.parse(statsRep.data) as SiteStats
@@ -60,7 +63,6 @@ export default async function RecipesPage() {
 
   let newOptions = [...options, ...recipeTagOptions]
   newOptions = sortArray(newOptions, ['text'], ['asc'])
-  // options = sortArray(options, ['text'], ['asc'])
 
   const model: RecipesLayoutModel = {
     featured: featured,

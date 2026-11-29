@@ -5,6 +5,7 @@ import { get } from 'lib/backend/api/fetchFunctions'
 import { EconomicDataItem } from 'lib/backend/api/qln/qlnModels'
 import { stockIndices } from 'lib/backend/markets/economicIndicators'
 import StockIndicesDisplay from './StockIndicesDisplay'
+import { connection } from 'next/server'
 
 const getData = async () => {
   const config = apiConnection().qln
@@ -24,6 +25,7 @@ const getData = async () => {
 }
 
 export default async function StockIndicesPage() {
+  await connection()
   const data = await getData()
   return (
     <Box>

@@ -14,6 +14,7 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward'
 import { SortDirection } from 'lib/backend/api/models/collections'
 import StockSearch from 'components/Atoms/Inputs/StockSearch'
 import { orderBy } from 'lodash'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
 export type StockSortDirection = 'default' | SortDirection
 
@@ -23,6 +24,7 @@ export type StockSort = {
 }
 
 const StockListSummary = ({
+  lookupData,
   userProfile,
   title,
   data,
@@ -31,6 +33,7 @@ const StockListSummary = ({
   showCompanyName = true,
   onGoToPage,
 }: {
+  lookupData: QuoteLookup[]
   userProfile: UserProfile | null
   title: string
   data?: StockQuote[]
@@ -150,7 +153,7 @@ const StockListSummary = ({
           ) : (
             <>
               <Box display={'flex'}>
-                <StockSearch onSymbolSelected={handleQuoteSelected} width={273} autoFocus />
+                <StockSearch lookupData={lookupData} onSymbolSelected={handleQuoteSelected} width={273} autoFocus />
               </Box>
             </>
           )}

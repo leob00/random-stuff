@@ -10,14 +10,17 @@ import { StockQuote } from 'lib/backend/api/models/zModels'
 import { orderBy } from 'lodash'
 import DeletableChipList from 'components/Atoms/Inputs/DeletableChipList'
 import AlertWithHeader from 'components/Atoms/Text/AlertWithHeader'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
 const SymbolSearch = ({
+  lookupData,
   controller,
   form,
   formValues,
   setValue,
   errors,
 }: {
+  lookupData: QuoteLookup[]
   controller: AdvancedSearchUiController
   form: Control<StockAdvancedSearchFilter>
   formValues: StockAdvancedSearchFilter
@@ -72,7 +75,7 @@ const SymbolSearch = ({
             </Box>
           </Box>
           <Box py={2}>
-            <StockSearch onSymbolSelected={handleAddSymbol} showAdvSearch={false} clearOnSelect />
+            <StockSearch lookupData={lookupData} onSymbolSelected={handleAddSymbol} showAdvSearch={false} clearOnSelect />
           </Box>
         </Box>
         {formValues.symbols && (
@@ -80,42 +83,6 @@ const SymbolSearch = ({
             <DeletableChipList values={formValues.symbols} onDelete={handleDelete} />
           </Box>
         )}
-        {/* <Box display={'flex'} flexDirection={'column'} gap={1}>
-          <Box display={'flex'} gap={2}>
-            <Controller
-              name={'annualYield.from'}
-              control={form}
-              render={({ field: { value, onChange, ...field } }) => (
-                <FormNumericTextField2
-                  //placeholder='from'
-                  label='from'
-                  size='small'
-                  value={formValues.annualYield?.from}
-                  onChanged={(val?: number) => {
-                    setFieldValue('from', val)
-                  }}
-                  {...field}
-                  errorMessage={errors.annualYield?.from?.message}
-                />
-              )}
-            />
-            <Controller
-              name={'annualYield.to'}
-              control={form}
-              render={({ field: { value, onChange, ...field } }) => (
-                <FormNumericTextField2
-                  label='to'
-                  value={formValues.annualYield?.to}
-                  onChanged={(val?: number) => {
-                    setFieldValue('to', val)
-                  }}
-                  {...field}
-                  errorMessage={errors.annualYield?.to?.message}
-                />
-              )}
-            />
-          </Box>
-        </Box> */}
       </AccordionDetails>
     </Accordion>
   )

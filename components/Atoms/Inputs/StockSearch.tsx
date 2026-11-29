@@ -1,9 +1,8 @@
 import { getSearchAheadTotalCount, searchAheadStocks } from 'components/Organizms/stocks/stockSearcher'
 import { StockQuote } from 'lib/backend/api/models/zModels'
-import { getStockQuotes } from 'lib/backend/api/qln/qlnApi'
+import { getStockQuotes, QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { DropdownItem } from 'lib/models/dropdown'
 import numeral from 'numeral'
-import CenterStack from '../CenterStack'
 import StocksAutoComplete from './StocksAutoComplete'
 import { useState } from 'react'
 import { Box } from '@mui/material'
@@ -11,6 +10,7 @@ import SiteLink from 'components/app/server/Atoms/Links/SiteLink'
 import ComponentLoader from '../Loaders/ComponentLoader'
 
 const StockSearch = ({
+  lookupData,
   onSymbolSelected,
   clearOnSelect = true,
   errorMessage,
@@ -18,6 +18,7 @@ const StockSearch = ({
   width,
   autoFocus,
 }: {
+  lookupData: QuoteLookup[]
   onSymbolSelected: (quote: StockQuote) => void
   clearOnSelect?: boolean
   errorMessage?: string
@@ -27,7 +28,7 @@ const StockSearch = ({
 }) => {
   const [results, setResults] = useState<DropdownItem[]>([])
   const [isLoading, setIsLoading] = useState(false)
-  const searchAheadCount = `${numeral(getSearchAheadTotalCount()).format('###,###')}`
+  const searchAheadCount = `${numeral(getSearchAheadTotalCount(lookupData)).format('###,###')}`
 
   const handleSelectQuote = async (text: string) => {
     if (text.length === 0) {
@@ -47,7 +48,7 @@ const StockSearch = ({
       setResults([])
       return
     }
-    const searchResults = searchAheadStocks(text)
+    const searchResults = searchAheadStocks(lookupData, text)
     const autoComp: DropdownItem[] = searchResults.map((e) => {
       return {
         text: `${e.Symbol}: ${e.Name}`,
@@ -61,6 +62,7 @@ const StockSearch = ({
       <Box display={'flex'} flexDirection={'row'} gap={1} justifyContent={'center'}>
         <Box display={'flex'} justifyContent={'center'}>
           <StocksAutoComplete
+            lookupData={lookupData}
             placeholder={`search ${searchAheadCount} quotes`}
             onChanged={handleSearched}
             searchResults={results}

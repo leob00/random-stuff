@@ -6,7 +6,7 @@ import { processAlertTriggers } from 'lib/backend/alerts/stockAlertProcessor'
 import { DynamoKeys, UserProfile } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { constructStockAlertsSubPrimaryKey, constructStockAlertsSubSecondaryKey } from 'lib/backend/api/aws/util'
 import { StockAlertSubscription, StockAlertSubscriptionWithMessage, StockAlertTrigger, StockQuote } from 'lib/backend/api/models/zModels'
-import { getStockQuotes } from 'lib/backend/api/qln/qlnApi'
+import { getStockQuotes, QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { getDynamoItem, getDynamoItemData, putRandomStuffBatch, searchDynamoItemsByCategory, sendEmailFromClient } from 'lib/backend/csr/nextApiWrapper'
 import { getDefaultSubscription, sortAlerts } from 'lib/ui/alerts/stockAlertHelper'
 import { formatEmail } from 'lib/ui/mailUtil'
@@ -25,7 +25,7 @@ import { getMapFromArray } from 'lib/util/collectionsNative'
 import StockSearch from 'components/Atoms/Inputs/StockSearch'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 
-const StockAlertsLayout = ({ userProfile }: { userProfile: UserProfile }) => {
+const StockAlertsLayout = ({ lookupData, userProfile }: { lookupData: QuoteLookup[]; userProfile: UserProfile }) => {
   const alertsSearchhKey = constructStockAlertsSubSecondaryKey(userProfile.username)
   const [searchFilter, setSearchFilter] = useState('')
   const [showAddAlert, setShowAddAlert] = useState(false)
@@ -186,7 +186,7 @@ const StockAlertsLayout = ({ userProfile }: { userProfile: UserProfile }) => {
       )}
       {successMesssage && <SnackbarSuccess show={!!successMesssage} text={successMesssage} duration={3000} onClose={() => setSuccessMessage(null)} />}
       <FormDialog title='add alert' show={showAddAlert} onCancel={handleHideAddAlert}>
-        <StockSearch onSymbolSelected={handleQuoteLoaded} clearOnSelect />
+        <StockSearch lookupData={lookupData} onSymbolSelected={handleQuoteLoaded} clearOnSelect />
       </FormDialog>
     </Box>
   )

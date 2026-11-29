@@ -6,7 +6,6 @@ import Seo from 'components/Organizms/Seo'
 import StockMarketPageContextMenu from 'components/Molecules/Menus/StockMarketPageContextMenu'
 import StockIndicesPage from './StockIndicesPage'
 
-export const dynamic = 'force-dynamic' // disable cache
 //export const revalidate = 1800 // Revalidate every 30 minutes
 export default async function Page() {
   return (

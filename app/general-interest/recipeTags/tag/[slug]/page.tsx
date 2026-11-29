@@ -6,6 +6,7 @@ import { getAllRecipes } from 'app/general-interest/recipes/page'
 import RecipeTagsLayout from '../RecipeTagsLayout'
 import { uniq } from 'lodash'
 import { DropdownItem } from 'lib/models/dropdown'
+import { connection } from 'next/server'
 
 export interface RecipeTagPageModel {
   autoComplete: DropdownItem[]
@@ -33,6 +34,7 @@ async function getRecipiesFiltered() {
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  await connection()
   const { slug } = await params
   const filtered = await getRecipiesFiltered()
   const tags = await getRecipeTagOptions(filtered)

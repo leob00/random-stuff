@@ -15,8 +15,9 @@ import React from 'react'
 import { mutate } from 'swr'
 import StockPortfolioListItem from './StockPortfolioListItem'
 import { useSwrHelper } from 'hooks/useSwrHelper'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
-const StockPortfolioLayout = () => {
+const StockPortfolioLayout = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const { ticket } = useUserController()
   const username = ticket?.email
   const [showAddPortfolio, setShowAddPortfolio] = React.useState(false)
@@ -122,6 +123,7 @@ const StockPortfolioLayout = () => {
                   {data.map((item) => (
                     <Box key={item.id}>
                       <StockPortfolioListItem
+                        lookupData={lookupData}
                         allPortfolios={data}
                         portfolio={item}
                         handlePortfolioDelete={handlePortfolioDelete}

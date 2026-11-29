@@ -607,3 +607,9 @@ export type TickerType = {
   Name: string
   Category: string
 }
+
+export type QuoteLookup = {
+  Name: string
+  Symbol: string
+  Class: string
+}

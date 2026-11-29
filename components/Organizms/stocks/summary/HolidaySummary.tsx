@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import BorderedBox from 'components/Atoms/Boxes/BorderedBox'
 import CommoditiesSummary from './CommoditiesSummary'
-import { serverGetFetch, StockEarning } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, serverGetFetch, StockEarning } from 'lib/backend/api/qln/qlnApi'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import dayjs from 'dayjs'
 import { sleep } from 'lib/util/timers'
@@ -24,7 +24,7 @@ interface Model {
   upcomingEarnings: StockEarning[]
 }
 
-const HolidaySummary = ({ nextOpenDt }: { nextOpenDt: string }) => {
+const HolidaySummary = ({ lookupData, nextOpenDt }: { lookupData: QuoteLookup[]; nextOpenDt: string }) => {
   const mutateKey = 'RecentEarnings'
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
 
@@ -73,7 +73,9 @@ const HolidaySummary = ({ nextOpenDt }: { nextOpenDt: string }) => {
       {!isValidatingProfile && (
         <Box display={'flex'} gap={1} flexWrap={'wrap'} justifyContent={{ xs: 'center', md: 'unset' }}>
           <Box>
-            <BorderedBox width={'100%'}>{!isValidatingProfile && <RecentlySearchedStocksSummary userProfile={userProfile} />}</BorderedBox>
+            <BorderedBox width={'100%'}>
+              {!isValidatingProfile && <RecentlySearchedStocksSummary lookupData={lookupData} userProfile={userProfile} />}
+            </BorderedBox>
           </Box>
           <Box>
             <BorderedBox width={'100%'}>
@@ -109,7 +111,7 @@ const HolidaySummary = ({ nextOpenDt }: { nextOpenDt: string }) => {
             </BorderedBox>
           </Box>
           <Box>
-            <BorderedBox width={'100%'}>{!isValidatingProfile && <TopMoversSummary userProfile={userProfile} />}</BorderedBox>
+            <BorderedBox width={'100%'}>{!isValidatingProfile && <TopMoversSummary lookupData={lookupData} userProfile={userProfile} />}</BorderedBox>
           </Box>
           <Box maxWidth={{ xs: '100%', sm: '98%', md: '94%', lg: '80%' }}>
             <BorderedBox width={'100%'}>

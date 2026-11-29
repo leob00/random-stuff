@@ -11,19 +11,21 @@ import ListHeader from 'components/Molecules/Lists/ListHeader'
 import ContextMenu, { ContextMenuItem } from 'components/Molecules/Menus/ContextMenu'
 import ContextMenuDelete from 'components/Molecules/Menus/ContextMenuDelete'
 import ContextMenuEdit from 'components/Molecules/Menus/ContextMenuEdit'
-import { executeStockAdvancedSearch } from 'lib/backend/api/qln/qlnApi'
+import { executeStockAdvancedSearch, QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { sortArray } from 'lib/util/collections'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 import ScrollIntoView from 'components/Atoms/Boxes/ScrollIntoView'
 import HorizontalDivider from 'components/Atoms/Dividers/HorizontalDivider'
 
 const SavedSearchListItem = ({
+  lookupData,
   item,
   controller,
   onDelete,
   onSaved,
   onSelected,
 }: {
+  lookupData: QuoteLookup[]
   item: StockSavedSearch
   controller: AdvancedSearchUiController
   onDelete?: (item: StockSavedSearch) => void
@@ -115,6 +117,7 @@ const SavedSearchListItem = ({
             </Box>
             <HorizontalDivider />
             <AdvancedSearchFilterForm
+              lookupData={lookupData}
               onSubmitted={() => {}}
               controller={controller}
               filter={selectedItem.filter}

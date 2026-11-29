@@ -4,8 +4,10 @@ import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 import StockMarketPageContextMenu from 'components/Molecules/Menus/StockMarketPageContextMenu'
 import { Suspense } from 'react'
 import StocksAdvancedSearchPage from './StocksAdvancedSearchPage'
+import { getCompanyLookup } from 'app/serverActions/qln/stockActions'
 
 export default async function Page() {
+  const lookupData = await getCompanyLookup()
   return (
     <>
       <PageHeader text={'Stocks Advanced Search'}>
@@ -13,7 +15,7 @@ export default async function Page() {
       </PageHeader>
       <Suspense fallback={<ComponentLoader />}>
         <Box>
-          <StocksAdvancedSearchPage />
+          <StocksAdvancedSearchPage lookupData={lookupData} />
         </Box>
       </Suspense>
     </>

@@ -10,13 +10,16 @@ import React from 'react'
 import TransactionsTable from './TransactionsTable'
 import QuickQuote from '../QuickQuote'
 import PortfolioHeader from './PortfolioHeader'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
 const StockPortfolioListItem = ({
+  lookupData,
   allPortfolios,
   portfolio,
   handlePortfolioDelete,
   onMutate,
 }: {
+  lookupData: QuoteLookup[]
   allPortfolios: StockPortfolio[]
   portfolio: StockPortfolio
   handlePortfolioDelete: (item: StockPortfolio) => void
@@ -115,6 +118,7 @@ const StockPortfolioListItem = ({
           {editedPosition !== null ? (
             <Box pb={4} pt={2} px={2}>
               <AddPositionForm
+                lookupData={lookupData}
                 obj={{
                   symbol: editedPosition.stockSymbol,
                   quantity: editedPosition.openQuantity,

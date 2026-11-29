@@ -1,7 +1,7 @@
 'use client'
 import { Box, Typography, useTheme } from '@mui/material'
 import { usePolling } from 'hooks/usePolling'
-import { serverGetFetch } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, serverGetFetch } from 'lib/backend/api/qln/qlnApi'
 import { useEffect, useState } from 'react'
 import dayjs from 'dayjs'
 import MorningSummary from './MorningSummary'
@@ -21,7 +21,7 @@ import AlertWithHeader from 'components/Atoms/Text/AlertWithHeader'
 dayjs.extend(isSameOrBefore)
 dayjs.extend(isSameOrAfter)
 
-const StockMarketSummaryDisplay = ({ data }: { data: MarketHandshake }) => {
+const StockMarketSummaryDisplay = ({ lookupData, data }: { lookupData: QuoteLookup[]; data: MarketHandshake }) => {
   const getData = async () => {
     const resp = await serverGetFetch('/MarketHandshake')
     return resp.Body as MarketHandshake
@@ -54,7 +54,7 @@ const StockMarketSummaryDisplay = ({ data }: { data: MarketHandshake }) => {
       const result = await getData()
       setHandchake(result)
     }
-    if (pollCounter >= 1) {
+    if (pollCounter > 1) {
       fn()
     }
   }, [pollCounter])
@@ -110,10 +110,10 @@ const StockMarketSummaryDisplay = ({ data }: { data: MarketHandshake }) => {
 
       <Box display={'flex'} justifyContent={'center'} gap={1} flexWrap={{ xs: 'wrap', sm: 'unset' }}>
         {/* <Box sx={{ transform: 'scale(0.7)', transformOrigin: 'top left' }}> */}
-        {showMorning && <MorningSummary />}
-        {showMidMarket && <MidMarketSummary />}
-        {showMPostMarketDay && <EveningSummary />}
-        {showHoliday && <HolidaySummary nextOpenDt={nextOpenDtNoTime} />}
+        {showMorning && <MorningSummary lookupData={lookupData} />}
+        {showMidMarket && <MidMarketSummary lookupData={lookupData} />}
+        {showMPostMarketDay && <EveningSummary lookupData={lookupData} />}
+        {showHoliday && <HolidaySummary lookupData={lookupData} nextOpenDt={nextOpenDtNoTime} />}
         {/* </Box> */}
       </Box>
     </Box>

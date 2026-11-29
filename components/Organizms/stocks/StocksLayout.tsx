@@ -3,14 +3,14 @@ import { StockQuote } from 'lib/backend/api/models/zModels'
 import { UserProfile } from 'lib/backend/api/aws/models/apiGatewayModels'
 import StocksDisplay from './StocksDisplay'
 import { LocalStore } from 'lib/backend/store/useLocalStore'
-import { getLatestQuotes } from 'lib/backend/api/qln/qlnApi'
+import { getLatestQuotes, QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { getMapFromArray } from 'lib/util/collectionsNative'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import { mutate } from 'swr'
 import { getDynamoItemData } from 'lib/backend/csr/nextApiWrapper'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 
-const StocksLayout = ({ userProfile, localStore }: { userProfile: UserProfile | null; localStore: LocalStore }) => {
+const StocksLayout = ({ lookupData, userProfile, localStore }: { lookupData: QuoteLookup[]; userProfile: UserProfile | null; localStore: LocalStore }) => {
   const mutateKey = `user-stock_list[${userProfile?.username ?? 'public'}]`
 
   const getUserStockList = async () => {
@@ -58,7 +58,7 @@ const StocksLayout = ({ userProfile, localStore }: { userProfile: UserProfile | 
   return (
     <>
       {isLoading && <ComponentLoader />}
-      {stocks && <StocksDisplay userProfile={userProfile} result={stocks} onMutated={handleMutated} localStore={localStore} />}
+      {stocks && <StocksDisplay lookupData={lookupData} userProfile={userProfile} result={stocks} onMutated={handleMutated} localStore={localStore} />}
     </>
   )
 }

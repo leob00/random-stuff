@@ -8,8 +8,9 @@ import { mutate } from 'swr'
 import { StockSavedSearch } from '../advanced-search/stocksAdvancedSearch'
 import StockTableSkeleton from '../StockTableSkeleton'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
-const SavedSearchDisplay = () => {
+const SavedSearchDisplay = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
   const mutateKey = `stock-saved-search[${userProfile?.username}]`
   const dataFn = async () => {
@@ -39,7 +40,7 @@ const SavedSearchDisplay = () => {
         <Box>
           {data ? (
             <Box>
-              <SavedSearchTable data={data} onRefresh={onRefresh} onDeleteItem={handleDeleteItem} />
+              <SavedSearchTable lookupData={lookupData} data={data} onRefresh={onRefresh} onDeleteItem={handleDeleteItem} />
             </Box>
           ) : (
             <StockTableSkeleton />

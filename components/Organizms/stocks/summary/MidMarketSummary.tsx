@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import TopMoversSummary from './stocks/TopMoversSummary'
 import BorderedBox from 'components/Atoms/Boxes/BorderedBox'
-import { serverGetFetch, StockEarning } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, serverGetFetch, StockEarning } from 'lib/backend/api/qln/qlnApi'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import { filterResult } from '../earnings/earningsCalendar'
 import dayjs from 'dayjs'
@@ -31,7 +31,7 @@ type Model = {
   dailySentiment: StockStats | null
 }
 
-const MidMarketSummary = () => {
+const MidMarketSummary = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const mutateKey = 'earnings-mid-market'
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
   const router = useRouter()
@@ -96,11 +96,13 @@ const MidMarketSummary = () => {
           <SentimentSummary data={data?.dailySentiment} onRefresh={handleRefresh} onGoToPage={onGoToPage} isLoading={isLoading} />
           <Box>
             <BorderedBox>
-              <TopMoversSummary userProfile={userProfile} />
+              <TopMoversSummary lookupData={lookupData} userProfile={userProfile} />
             </BorderedBox>
           </Box>
           <Box>
-            <BorderedBox width={'100%'}>{!isValidatingProfile && <RecentlySearchedStocksSummary userProfile={userProfile} />}</BorderedBox>
+            <BorderedBox width={'100%'}>
+              {!isValidatingProfile && <RecentlySearchedStocksSummary lookupData={lookupData} userProfile={userProfile} />}
+            </BorderedBox>
           </Box>
 
           <Box>

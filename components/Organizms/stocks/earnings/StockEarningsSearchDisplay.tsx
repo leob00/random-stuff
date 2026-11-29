@@ -2,7 +2,7 @@ import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from '
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { useState } from 'react'
 import { CasinoGrayTransparent } from 'components/themes/mainTheme'
-import { StockEarning, getStockQuote, serverGetFetch, serverPostFetch } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, StockEarning, getStockQuote, serverGetFetch, serverPostFetch } from 'lib/backend/api/qln/qlnApi'
 import StockEarningsDisplay from './StockEarningsDisplay'
 import { StockQuote } from 'lib/backend/api/models/zModels'
 import StockListItem from '../StockListItem'
@@ -12,7 +12,7 @@ import PageHeader from 'components/Atoms/Containers/PageHeader'
 import SearchEarningsByDatesForm, { EarningsSearchDateFields } from './SearchEarningsByDatesForm'
 import SearchBySymbolAccordion from './SearchBySymbolAccordion'
 
-const StockEarningsSearchDisplay = () => {
+const StockEarningsSearchDisplay = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const [isBySymbolExpanded, setIsBySymbolExpanded] = useState(false)
   const [isByDateExpanded, setIsByDateExpanded] = useState(false)
   const [searchResults, setSearchResults] = useState<StockEarning[] | null>(null)
@@ -55,7 +55,12 @@ const StockEarningsSearchDisplay = () => {
       {isLoading && <BackdropLoader />}
       <PageHeader text='Earnings Search' backButtonRoute='/market/stocks/my' />
       <Box py={2} flexDirection={'column'} gap={2} display={'flex'}>
-        <SearchBySymbolAccordion isExpanded={isBySymbolExpanded} setIsExpanded={setIsBySymbolExpanded} handelSubmit={handleSearchSubmitSearchBySymbol} />
+        <SearchBySymbolAccordion
+          lookupData={lookupData}
+          isExpanded={isBySymbolExpanded}
+          setIsExpanded={setIsBySymbolExpanded}
+          handelSubmit={handleSearchSubmitSearchBySymbol}
+        />
         <>
           {stockQuote && (
             <Box py={2}>

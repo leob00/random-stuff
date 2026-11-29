@@ -24,7 +24,7 @@ import { StockQuoteSort } from 'lib/backend/api/models/collections'
 import StockSearch from 'components/Atoms/Inputs/StockSearch'
 import { useViewPortSize } from 'hooks/ui/useViewportSize'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
-import { SymbolCompany } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, SymbolCompany } from 'lib/backend/api/qln/qlnApi'
 import { sleep } from 'lib/util/timers'
 
 export const searchWithinResults = (quotes: StockQuote[], text: string) => {
@@ -37,11 +37,13 @@ export const searchWithinResults = (quotes: StockQuote[], text: string) => {
   return result
 }
 const StocksDisplay = ({
+  lookupData,
   userProfile,
   result,
   onMutated,
   localStore,
 }: {
+  lookupData: QuoteLookup[]
   userProfile: UserProfile | null
   result: StockQuote[]
   onMutated: (newData: StockQuote[]) => void
@@ -194,7 +196,7 @@ const StocksDisplay = ({
       )}
       {!model.quoteToAdd && (
         <Box py={2}>
-          <StockSearch onSymbolSelected={handleSelectQuote} clearOnSelect showAdvSearch />
+          <StockSearch onSymbolSelected={handleSelectQuote} lookupData={lookupData} clearOnSelect showAdvSearch />
         </Box>
       )}
       {model.quoteToAdd ? (

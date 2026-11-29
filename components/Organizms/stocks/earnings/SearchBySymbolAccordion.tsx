@@ -3,12 +3,15 @@ import { CasinoGrayTransparent } from 'components/themes/mainTheme'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import StockSearch from 'components/Atoms/Inputs/StockSearch'
 import { StockQuote } from 'lib/backend/api/models/zModels'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
 const SearchBySymbolAccordion = ({
+  lookupData,
   handelSubmit,
   isExpanded,
   setIsExpanded,
 }: {
+  lookupData: QuoteLookup[]
   handelSubmit: (item: StockQuote) => void
   isExpanded: boolean
   setIsExpanded: (isExpanded: boolean) => void
@@ -28,7 +31,7 @@ const SearchBySymbolAccordion = ({
       </AccordionSummary>
       <AccordionDetails>
         <Box minHeight={200} py={4}>
-          <StockSearch onSymbolSelected={handleSearchSubmitSearchBySymbol} />
+          <StockSearch lookupData={lookupData} onSymbolSelected={handleSearchSubmitSearchBySymbol} />
         </Box>
       </AccordionDetails>
     </Accordion>

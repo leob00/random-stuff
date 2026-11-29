@@ -1,7 +1,7 @@
 'use client'
 import { StockQuote } from 'lib/backend/api/models/zModels'
 import { useEffect } from 'react'
-import { getLatestQuotes } from 'lib/backend/api/qln/qlnApi'
+import { getLatestQuotes, QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { sleep } from 'lib/util/timers'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import { usePolling } from 'hooks/usePolling'
@@ -13,7 +13,7 @@ import { searchDynamoItemsByCategory } from 'lib/backend/csr/nextApiWrapper'
 import { sortArray } from 'lib/util/collections'
 import { useRouter } from 'next/navigation'
 
-const RecentlySearchedStocksSummary = ({ userProfile }: { userProfile: UserProfile | null }) => {
+const RecentlySearchedStocksSummary = ({ lookupData, userProfile }: { lookupData: QuoteLookup[]; userProfile: UserProfile | null }) => {
   const mutateKey = !userProfile ? 'searched-stocks' : `searched-stocks-user[${userProfile.username}]`
   const { pollCounter } = usePolling(1000 * getRandomInteger(60, 360)) // 1- 3 minutes
   const router = useRouter()
@@ -54,6 +54,7 @@ const RecentlySearchedStocksSummary = ({ userProfile }: { userProfile: UserProfi
   }, [pollCounter])
   return (
     <StockListSummary
+      lookupData={lookupData}
       userProfile={userProfile}
       data={data}
       title={userProfile ? 'Searched by Me' : 'All Recently Searched'}

@@ -7,6 +7,7 @@ import { StockAdvancedSearchFilter } from '../advanced-search/advancedSearchFilt
 import ConfirmDeleteDialog from 'components/Atoms/Dialogs/ConfirmDeleteDialog'
 import SavedSearchListItem from './SavedSearchListItem'
 import HorizontalDivider from 'components/Atoms/Dividers/HorizontalDivider'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
 type SavedSearchUiModel = {
   results: StockQuote[]
@@ -17,10 +18,12 @@ type SavedSearchUiModel = {
 } & StockSavedSearch
 
 const SavedSearchTable = ({
+  lookupData,
   data,
   onRefresh,
   onDeleteItem,
 }: {
+  lookupData: QuoteLookup[]
   data: StockSavedSearch[]
   onRefresh?: () => void
   onDeleteItem: (item: StockSavedSearch) => void
@@ -55,7 +58,14 @@ const SavedSearchTable = ({
       <Box>
         {data.map((item, index) => (
           <Box key={item.id}>
-            <SavedSearchListItem item={item} controller={controller} onDelete={handleDeleteClick} onSaved={handleSaved} onSelected={handleSelected} />
+            <SavedSearchListItem
+              lookupData={lookupData}
+              item={item}
+              controller={controller}
+              onDelete={handleDeleteClick}
+              onSaved={handleSaved}
+              onSelected={handleSelected}
+            />
             <HorizontalDivider />
           </Box>
         ))}

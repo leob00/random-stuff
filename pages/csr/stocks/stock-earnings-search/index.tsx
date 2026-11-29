@@ -17,7 +17,7 @@ const Page: NextPage<PageProps> = ({ title }) => {
   return (
     <>
       <Seo pageTitle={title} />
-      <StockEarningsSearchDisplay />
+      <StockEarningsSearchDisplay lookupData={[]} />
     </>
   )
 }

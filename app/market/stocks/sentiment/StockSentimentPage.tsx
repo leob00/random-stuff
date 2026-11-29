@@ -8,6 +8,7 @@ import dayjs from 'dayjs'
 import { CategoryType } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { StockStats } from 'lib/backend/api/models/zModels'
 import { sortArray } from 'lib/util/collections'
+import { connection } from 'next/server'
 
 const key: CategoryType = 'stock-reports[daily-sentiment]'
 export type StockSentimentDisplayModel = {
@@ -29,6 +30,7 @@ const getData = async () => {
 }
 
 export default async function StockSentimentPage() {
+  await connection()
   const data = await getData()
   return (
     <Box>

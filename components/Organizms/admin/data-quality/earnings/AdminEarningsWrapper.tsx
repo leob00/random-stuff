@@ -5,7 +5,7 @@ import ListHeader from 'components/Molecules/Lists/ListHeader'
 import StockChange from 'components/Organizms/stocks/StockChange'
 import SearchBySymbolAccordion from 'components/Organizms/stocks/earnings/SearchBySymbolAccordion'
 import { StockQuote } from 'lib/backend/api/models/zModels'
-import { StockEarning, getStockQuote, serverGetFetch } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, StockEarning, getStockQuote, serverGetFetch } from 'lib/backend/api/qln/qlnApi'
 import { useEffect, useReducer } from 'react'
 import AdminEarningsTable from './AdminEarningsTable'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
@@ -21,7 +21,7 @@ export type AdminEarningsModel = {
   selectedItem: StockEarning | null
 }
 
-const AdminEarningsWrapper = () => {
+const AdminEarningsWrapper = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const defaultModel: AdminEarningsModel = {
     isSearchExpanded: true,
     stockQuote: null,
@@ -73,6 +73,7 @@ const AdminEarningsWrapper = () => {
       <RequireClaim claimType='qln'>
         <Box py={2} minHeight={750}>
           <SearchBySymbolAccordion
+            lookupData={lookupData}
             handelSubmit={handelSubmit}
             isExpanded={model.isSearchExpanded}
             setIsExpanded={(isExpanded) => {

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "devt": "next dev --turbopack",
     "debug": "next dev",
-    "build": "ts-node lib/backend/node/downloadSymbolCompanies.ts & next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "check-types": "tsc --noEmit",

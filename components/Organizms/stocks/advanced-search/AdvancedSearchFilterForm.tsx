@@ -18,8 +18,10 @@ import { summarizeFilter } from './stocksAdvancedSearch'
 import AnnualYieldSearch from './sections/AnnualYieldSearch'
 import SymbolSearch from './sections/SymbolSearch'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
 const AdvancedSearchFilterForm = ({
+  lookupData,
   onSubmitted,
   controller,
   filter,
@@ -27,6 +29,7 @@ const AdvancedSearchFilterForm = ({
   showSubmitButton = true,
   savedSearchId,
 }: {
+  lookupData: QuoteLookup[]
   onSubmitted: (item: StockAdvancedSearchFilter) => void
   controller: AdvancedSearchUiController
   filter: StockAdvancedSearchFilter
@@ -87,7 +90,7 @@ const AdvancedSearchFilterForm = ({
             <MovingAvgSearch controller={controller} form={control} formValues={formValues} setValue={setValue} errors={errors} />
             <PeRatioSearch controller={controller} form={control} formValues={formValues} setValue={setValue} errors={errors} />
             <AnnualYieldSearch controller={controller} form={control} formValues={formValues} setValue={setValue} errors={errors} />
-            <SymbolSearch controller={controller} form={control} formValues={formValues} setValue={setValue} errors={errors} />
+            <SymbolSearch lookupData={lookupData} controller={controller} form={control} formValues={formValues} setValue={setValue} errors={errors} />
             {controller.model.isLoading && <ComponentLoader />}
             {/* {!showSubmitButton && <Typography textAlign={'center'}>{filterSummary.summary}</Typography>} */}
             <Box py={2} display={'flex'} justifyContent={'flex-end'} pr={1} gap={1}>

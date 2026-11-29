@@ -2,6 +2,7 @@ const isTurbopack = process.env.TURBOPACK === '1'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   turbopack: {},
+  cacheComponents: true,
   excludeDefaultMomentLocales: true,
   productionBrowserSourceMaps: false,
   reactStrictMode: true,

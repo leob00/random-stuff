@@ -5,9 +5,14 @@ import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 
 import StockMarketPageContextMenu from 'components/Molecules/Menus/StockMarketPageContextMenu'
 import MyStocksPage from './MyStocksPage'
+import { getCompanyLookup } from 'app/serverActions/qln/stockActions'
 
-//export const dynamic = 'force-dynamic' // disable cache
+const getData = async () => {
+  const result = getCompanyLookup()
+  return result
+}
 export default async function Page() {
+  const lookupData = await getData()
   return (
     <>
       <PageHeader text='My Stocks'>
@@ -15,7 +20,7 @@ export default async function Page() {
       </PageHeader>
       <Box>
         <Suspense fallback={<ComponentLoader />}>
-          <MyStocksPage />
+          <MyStocksPage lookupData={lookupData} />
         </Suspense>
       </Box>
     </>

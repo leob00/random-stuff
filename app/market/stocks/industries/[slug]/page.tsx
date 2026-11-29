@@ -9,12 +9,10 @@ import { postBody } from 'lib/backend/api/fetchFunctions'
 import { QlnApiResponse } from 'lib/backend/api/qln/qlnApi'
 import { SectorIndustry } from 'lib/backend/api/qln/qlnModels'
 import { StockQuote } from 'lib/backend/api/models/zModels'
-import { excludeFinancialInstruments } from 'lib/ui/stocks/util'
 import { dedup } from 'lib/util/collectionsNative'
 import { sortArray } from 'lib/util/collections'
 import { SectorDetailsModel } from '../../sectors/[slug]/page'
 import SectorPage from './IndustryPage'
-export const dynamic = 'force-dynamic' // disable cache
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const config = apiConnection().qln

@@ -5,7 +5,7 @@ import StockMarketPageContextMenu from 'components/Molecules/Menus/StockMarketPa
 import { Suspense } from 'react'
 import IndustriesPage from './IndustriesPage'
 import Seo from 'components/Organizms/Seo'
-export const dynamic = 'force-dynamic' // disable cache
+
 export default async function Page() {
   return (
     <>

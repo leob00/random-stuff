@@ -15,6 +15,7 @@ import { DropdownItem } from 'lib/models/dropdown'
 import dayjs from 'dayjs'
 import BackdropLoader from 'components/Atoms/Loaders/BackdropLoader'
 import DateAndTimePicker2 from '../ReactHookForm/DateAndTimePicker2'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
 const checkPrice = (val: any) => {
   if (isNaN(val)) {
@@ -37,12 +38,14 @@ const PositionFieldsSchema = z.object({
 export type PositionFields = z.infer<typeof PositionFieldsSchema>
 
 const AddPositionForm = ({
+  lookupData,
   obj,
   title,
   onSubmitted,
   onCancel,
   error,
 }: {
+  lookupData: QuoteLookup[]
   obj: PositionFields
   title?: string
   onSubmitted: (data: PositionFields, quote: StockQuote) => void
@@ -95,7 +98,7 @@ const AddPositionForm = ({
       )}
       <form onSubmit={handleSubmit(onSubmit)}>
         <Box display={'flex'} flexDirection={'column'} gap={4}>
-          <StockSearch onSymbolSelected={handleSymbolSelected} />
+          <StockSearch lookupData={lookupData} onSymbolSelected={handleSymbolSelected} />
           <Box display={'none'}>
             <ControlledFreeTextInput
               control={control}

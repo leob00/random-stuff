@@ -7,7 +7,7 @@ import LargeGridSkeleton from 'components/Atoms/Skeletons/LargeGridSkeleton'
 import WarmupBox from 'components/Atoms/WarmupBox'
 import { useUserController } from 'hooks/userController'
 import { StockQuote } from 'lib/backend/api/models/zModels'
-import { getStockQuotes, SymbolCompany } from 'lib/backend/api/qln/qlnApi'
+import { getStockQuotes, QuoteLookup, SymbolCompany } from 'lib/backend/api/qln/qlnApi'
 import { getUserStockList, putUserProfile, putUserStockList } from 'lib/backend/csr/nextApiWrapper'
 import { DropdownItem } from 'lib/models/dropdown'
 import { getListFromMap, getMapFromArray } from 'lib/util/collectionsNative'
@@ -45,7 +45,7 @@ export const searchWithinResults = (quotes: StockQuote[], text: string) => {
   return result
 }
 
-const StockSearchLayout = () => {
+const StockSearchLayout = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const { ticket, authProfile, fetchProfilePassive, setProfile } = useUserController()
   const defaultModel: StockLayoutModel = {
     username: ticket?.email,
@@ -62,7 +62,7 @@ const StockSearchLayout = () => {
   const [model, setModel] = useReducer((state: StockLayoutModel, newState: StockLayoutModel) => ({ ...state, ...newState }), defaultModel)
 
   const handleSearched = async (text: string) => {
-    const searchResults = searchAheadStocks(text)
+    const searchResults = searchAheadStocks(lookupData, text)
 
     const autoComp: DropdownItem[] = searchResults.map((e) => {
       return {
@@ -235,7 +235,8 @@ const StockSearchLayout = () => {
       <Box py={2}>
         <CenterStack>
           <StocksAutoComplete
-            placeholder={`search ${numeral(getSearchAheadTotalCount()).format('###,###')} stocks`}
+            lookupData={lookupData}
+            placeholder={`search ${numeral(getSearchAheadTotalCount(lookupData)).format('###,###')} stocks`}
             onChanged={handleSearched}
             searchResults={model.autoCompleteResults}
             debounceWaitMilliseconds={500}

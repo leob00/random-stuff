@@ -4,6 +4,7 @@ import { DropdownItem } from 'lib/models/dropdown'
 import { getRecipeTagOptions } from 'lib/backend/api/cms/contenfulApi'
 import { sortArray } from 'lib/util/collections'
 import { Recipe } from 'lib/models/cms/contentful/recipe'
+import { connection } from 'next/server'
 
 export async function generateStaticParams() {
   const allRecipes = await getAllRecipes()
@@ -22,6 +23,7 @@ async function getRecipe(id: string) {
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  await connection()
   const { slug } = await params
   const allRecipes = await getAllRecipes()
   const recipe = await getRecipe(slug)

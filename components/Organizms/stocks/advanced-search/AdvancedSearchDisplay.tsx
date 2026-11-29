@@ -11,8 +11,9 @@ import { useState } from 'react'
 import SavedSearchDisplay from '../saved-searches/SavedSearchDisplay'
 import SearchResultsTable from './results/SearchResultsTable'
 import ScrollIntoView from 'components/Atoms/Boxes/ScrollIntoView'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 
-const AdvancedSearchDisplay = () => {
+const AdvancedSearchDisplay = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const filter: StockAdvancedSearchFilter = {
     marketCap: {
       includeMegaCap: false,
@@ -57,7 +58,7 @@ const AdvancedSearchDisplay = () => {
       <TabList tabs={tabs} selectedTab={selectedTab} onSetTab={handleSetTab} />
       {selectedTab === 0 && (
         <>
-          <AdvancedSearchFilterForm onSubmitted={handleSubmit} controller={controller} filter={model.filter} />
+          <AdvancedSearchFilterForm lookupData={lookupData} onSubmitted={handleSubmit} controller={controller} filter={model.filter} />
           {model.showResults && (
             <Box>
               <Box display={'flex'} flexDirection={'column'} gap={2}>
@@ -73,7 +74,7 @@ const AdvancedSearchDisplay = () => {
           )}
         </>
       )}
-      {selectedTab === 1 && <SavedSearchDisplay />}
+      {selectedTab === 1 && <SavedSearchDisplay lookupData={lookupData} />}
     </Box>
   )
 }

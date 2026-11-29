@@ -1,9 +1,11 @@
 import { Box } from '@mui/material'
+import { getCompanyLookup } from 'app/serverActions/qln/stockActions'
 import ErrorMessage from 'components/Atoms/Text/ErrorMessage'
 import StockMarketSummaryDisplay from 'components/Organizms/stocks/summary/StockMarketSummaryDisplay'
 import { apiConnection } from 'lib/backend/api/config'
 import { get } from 'lib/backend/api/fetchFunctions'
 import { MarketHandshake, MarketHandshakeSchema } from 'lib/backend/api/models/zModels'
+import { connection } from 'next/server'
 import { ZodError } from 'zod'
 
 const config = apiConnection().qln
@@ -32,7 +34,9 @@ const getData = async () => {
   return result
 }
 export default async function StockMarketSummaryPage() {
+  await connection()
   const data = await getData()
+  const lookupData = await getCompanyLookup()
   return (
     <Box>
       {data.error !== undefined && (
@@ -42,7 +46,7 @@ export default async function StockMarketSummaryPage() {
       )}
       {data && data.handshake && !data.error && (
         <Box>
-          <StockMarketSummaryDisplay data={data.handshake} />
+          <StockMarketSummaryDisplay lookupData={lookupData} data={data.handshake} />
         </Box>
       )}
     </Box>

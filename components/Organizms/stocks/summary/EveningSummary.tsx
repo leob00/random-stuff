@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import BorderedBox from 'components/Atoms/Boxes/BorderedBox'
 import CommoditiesSummary from './CommoditiesSummary'
-import { serverGetFetch, StockEarning } from 'lib/backend/api/qln/qlnApi'
+import { QuoteLookup, serverGetFetch, StockEarning } from 'lib/backend/api/qln/qlnApi'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import dayjs from 'dayjs'
 import { sleep } from 'lib/util/timers'
@@ -30,7 +30,7 @@ type Model = {
   dailySentiment: StockStats | null
 }
 
-const EveningSummary = () => {
+const EveningSummary = ({ lookupData }: { lookupData: QuoteLookup[] }) => {
   const router = useRouter()
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
   const mutateKey = 'stock-reported-earnings-all'
@@ -90,17 +90,17 @@ const EveningSummary = () => {
           <SentimentSummary data={data?.dailySentiment} onRefresh={handleRefresh} onGoToPage={onGoToPage} isLoading={isLoading} />
           <Box>
             <BorderedBox>
-              <TopMoversSummary userProfile={userProfile} />
+              <TopMoversSummary lookupData={lookupData} userProfile={userProfile} />
             </BorderedBox>
           </Box>
           <Box>
             <BorderedBox>
-              <VolumeLeadersSummary userProfile={userProfile} showCompanyName />
+              <VolumeLeadersSummary lookupData={lookupData} userProfile={userProfile} showCompanyName />
             </BorderedBox>
           </Box>
           <Box>
             <BorderedBox>
-              <RecentlySearchedStocksSummary userProfile={userProfile} />
+              <RecentlySearchedStocksSummary lookupData={lookupData} userProfile={userProfile} />
             </BorderedBox>
           </Box>
           <Box>

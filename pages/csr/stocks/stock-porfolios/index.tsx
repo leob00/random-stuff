@@ -15,7 +15,7 @@ const Page = () => {
         <CenteredHeader title='Stock Portfolios' />
         <RequireClaim claimType='rs'>
           <>
-            <StockPortfolioLayout />
+            <StockPortfolioLayout lookupData={[]} />
           </>
         </RequireClaim>
       </ResponsiveContainer>

@@ -3,6 +3,7 @@ import { Box } from '@mui/material'
 import PrimaryButton from 'components/Atoms/Buttons/PrimaryButton'
 import HorizontalDivider from 'components/Atoms/Dividers/HorizontalDivider'
 import FormStockSearch from 'components/Molecules/Forms/ReactHookForm/FormStockSearch'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { z } from 'zod'
 const EarningsSearchSchema = z.object({
@@ -11,7 +12,7 @@ const EarningsSearchSchema = z.object({
 
 export type EarningsSearchFields = z.infer<typeof EarningsSearchSchema>
 
-const SearchEarningsBySymbolForm = ({ onSubmitted }: { onSubmitted: (data: EarningsSearchFields) => void }) => {
+const SearchEarningsBySymbolForm = ({ lookupData, onSubmitted }: { lookupData: QuoteLookup[]; onSubmitted: (data: EarningsSearchFields) => void }) => {
   const {
     control,
     handleSubmit,
@@ -33,7 +34,7 @@ const SearchEarningsBySymbolForm = ({ onSubmitted }: { onSubmitted: (data: Earni
             name={'symbol'}
             control={control}
             render={({ field: { value, onChange, ...field } }) => (
-              <FormStockSearch onSelected={onChange} {...field} val={value} errorMessage={errors?.symbol?.message} />
+              <FormStockSearch lookupData={lookupData} onSelected={onChange} {...field} val={value} errorMessage={errors?.symbol?.message} />
             )}
           />
           <Box pt={6}>

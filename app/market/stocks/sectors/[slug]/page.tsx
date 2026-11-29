@@ -13,7 +13,6 @@ import { StockQuote } from 'lib/backend/api/models/zModels'
 import { excludeFinancialInstruments } from 'lib/ui/stocks/util'
 import { dedup } from 'lib/util/collectionsNative'
 import { sortArray } from 'lib/util/collections'
-export const dynamic = 'force-dynamic' // disable cache
 
 export interface SectorDetailsModel {
   container: SectorIndustry

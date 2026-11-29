@@ -1,11 +1,13 @@
 'use client'
 import { TextField, Autocomplete, useTheme } from '@mui/material'
 import { CasinoBlueTransparent } from 'components/themes/mainTheme'
+import { QuoteLookup } from 'lib/backend/api/qln/qlnApi'
 import { DropdownItem } from 'lib/models/dropdown'
 import { debounce } from 'lodash'
 import { useEffect, useRef, useState } from 'react'
 
 const StocksAutoComplete = ({
+  lookupData,
   onChanged,
   width = 600,
   placeholder = 'search in results',
@@ -18,6 +20,7 @@ const StocksAutoComplete = ({
   freesolo = true,
   autoFocus,
 }: {
+  lookupData: QuoteLookup[]
   onChanged?: (text: string) => void
   width?: number
   placeholder?: string

@@ -6,6 +6,7 @@ import AdminFuturesWrapper from 'components/Organizms/admin/data-quality/futures
 import { apiConnection } from 'lib/backend/api/config'
 import { get } from 'lib/backend/api/fetchFunctions'
 import { QlnApiResponse, TickerType } from 'lib/backend/api/qln/qlnApi'
+import { connection } from 'next/server'
 import { Suspense } from 'react'
 
 const conn = apiConnection().qln
@@ -16,6 +17,7 @@ const getData = async () => {
   return result
 }
 export default async function Page() {
+  await connection()
   const data = await getData()
   return (
     <>
