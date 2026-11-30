@@ -1,3 +1,4 @@
+'use client'
 import { Box, Button, Stack, Typography } from '@mui/material'
 import { useScrollTop } from 'components/Atoms/Boxes/useScrollTop'
 import ScrollableBox from 'components/Atoms/Containers/ScrollableBox'
@@ -7,7 +8,7 @@ import Pager from 'components/Atoms/Pager'
 import { useClientPager } from 'hooks/useClientPager'
 import { UserNote } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { DropdownItem, mapDropdownItems } from 'lib/models/dropdown'
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import AttachFileIcon from '@mui/icons-material/AttachFile'
 import { sortArray } from 'lib/util/collections'
 import SuccessButton from 'components/Atoms/Buttons/SuccessButton'
@@ -43,6 +44,13 @@ const NoteList = ({ data, onClicked, onAddNote }: { data: UserNote[]; onClicked:
     setPage(pageNum)
     scroller.scroll()
   }
+
+  useLayoutEffect(() => {
+    return () => {
+      setIsLoading(false)
+      setSearchText('')
+    }
+  }, [])
 
   return (
     <Box sx={{ py: 2 }}>
