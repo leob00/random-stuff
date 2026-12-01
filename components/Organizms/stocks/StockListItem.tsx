@@ -101,7 +101,9 @@ const StockListItem = ({
 
   useLayoutEffect(() => {
     return () => {
-      setShowMore(false)
+      if (!disabled) {
+        setShowMore(false)
+      }
     }
   }, [])
 
