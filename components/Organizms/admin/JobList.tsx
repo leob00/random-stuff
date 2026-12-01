@@ -3,7 +3,7 @@ import ListHeader from 'components/Molecules/Lists/ListHeader'
 import dayjs from 'dayjs'
 import { Job, QlnApiResponse } from 'lib/backend/api/qln/qlnApi'
 import { sortArray } from 'lib/util/collections'
-import { Dispatch, SetStateAction } from 'react'
+import { Dispatch, SetStateAction, useLayoutEffect } from 'react'
 import JobInProgress from './JobInProgress'
 import { useClientPager } from 'hooks/useClientPager'
 import Pager from 'components/Atoms/Pager'
@@ -61,6 +61,11 @@ const JobList = ({
     setSelectedItem(null)
     onJobSelected(null)
   }
+  useLayoutEffect(() => {
+    return () => {
+      setSelectedItem(null)
+    }
+  }, [])
 
   return (
     <>

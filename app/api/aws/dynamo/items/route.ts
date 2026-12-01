@@ -1,4 +1,4 @@
-import { getItem, searchItems } from 'app/serverActions/aws/dynamo/dynamo'
+import { searchItems } from 'app/serverActions/aws/dynamo/dynamo'
 import { deleteItems } from 'app/serverActions/aws/dynamo/dynamoBatch'
 import { SignedRequest } from 'lib/backend/csr/nextApiWrapper'
 import { weakDecrypt } from 'lib/backend/encryption/useEncryptor'

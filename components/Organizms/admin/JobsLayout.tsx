@@ -9,7 +9,7 @@ import { Claim } from 'lib/backend/auth/userUtil'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import AlertWithHeader from 'components/Atoms/Text/AlertWithHeader'
 import { usePolling } from 'hooks/usePolling'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 dayjs.extend(relativeTime)
 
@@ -68,6 +68,14 @@ const JobsLayout = ({ userClaim }: { userClaim: Claim }) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pollCounter, error])
+
+  useLayoutEffect(() => {
+    return () => {
+      setSelectedItem(null)
+      setIsLoadingDetail(false)
+      setError(null)
+    }
+  }, [])
 
   return (
     <Box>

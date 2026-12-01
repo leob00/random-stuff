@@ -22,7 +22,7 @@ import StockSubscibeIcon from './StockSubscibeIcon'
 import TabList from 'components/Atoms/Buttons/TabList'
 import StockChange from './StockChange'
 import StockDetailsTab from './StockDetailsTab'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import StockDividendDetails from './dividends/StockDividendDetails'
 import { MarketCategory } from 'lib/backend/api/qln/chartApi'
 import { UserProfile } from 'lib/backend/api/aws/models/apiGatewayModels'
@@ -98,6 +98,13 @@ const StockListItem = ({
       }
     }
   }, [selectedTab])
+
+  useLayoutEffect(() => {
+    return () => {
+      setShowMore(false)
+    }
+  }, [])
+
   const decimalPlaces = item.Price <= 1 ? 3 : 2
 
   return (
