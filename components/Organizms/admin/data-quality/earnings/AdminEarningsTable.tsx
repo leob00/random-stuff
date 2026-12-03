@@ -96,7 +96,7 @@ const AdminEarningsTable = ({ model, setModel, onRefresh }: { model: AdminEarnin
         ReportDate: dt,
         Year: year,
         Quarter: 1,
-        RecordId: model.searchResults.length * -1,
+        RecordId: null,
       }
       let newSearchResults = [...model.searchResults]
       newSearchResults.unshift(newItem)

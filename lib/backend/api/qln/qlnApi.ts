@@ -413,7 +413,7 @@ export interface StockEarning {
   StockQuote?: StockQuote
   Year?: number
   Quarter?: number
-  RecordId?: number
+  RecordId: string | null
 }
 
 export interface StockEarningAggregate {
