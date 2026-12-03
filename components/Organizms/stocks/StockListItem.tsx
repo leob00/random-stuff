@@ -27,6 +27,7 @@ import StockDividendDetails from './dividends/StockDividendDetails'
 import { MarketCategory } from 'lib/backend/api/qln/chartApi'
 import { UserProfile } from 'lib/backend/api/aws/models/apiGatewayModels'
 import StockFields from './advanced-search/results/StockFields'
+import dayjs from 'dayjs'
 
 const StockListItem = ({
   item,
@@ -136,6 +137,11 @@ const StockListItem = ({
             <Stack pl={2} py={2}>
               <Typography variant='caption' color='primary'>{`Group Name: ${item.GroupName}`}</Typography>
             </Stack>
+          )}
+          {marketCategory !== 'stocks' && (
+            <Box pl={2.5}>
+              <Typography color='primary' variant='caption'>{`${dayjs(item.TradeDate).format('MM/DD/YYYY')}`}</Typography>
+            </Box>
           )}
         </Box>
         {!showMore && (

@@ -66,7 +66,6 @@ const EconListItem = ({ item, expanded = false }: { item: EconomicDataItem; expa
   return (
     <Box>
       <ListHeader text={item.Title} item={item} onClicked={handleItemClicked} fadeIn={false} selected={!!selectedItem} />
-
       <Box pl={1}>
         <Box pt={1}>
           <EconLastPrevChange item={item} />

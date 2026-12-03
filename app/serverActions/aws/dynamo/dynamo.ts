@@ -1,6 +1,7 @@
 import { DynamoDBClient, GetItemCommand, QueryCommand, PutItemCommand, PutItemCommandInput, DeleteItemCommand, DeleteItemInput } from '@aws-sdk/client-dynamodb'
 import { awsCreds } from 'app/api/aws/awsHelper'
 import { DynamoKeys } from 'lib/backend/api/aws/models/apiGatewayModels'
+import { sleep } from 'lib/util/timers'
 
 export type RandomStuffDynamoItem = {
   count?: number
@@ -62,13 +63,13 @@ export async function getItemData<T>(key: string) {
   return null
 }
 
-export async function searchItems(category: string) {
+export async function searchItems(category: string, indexName: string = 'category-index', fieldName: string = 'category') {
   const params = {
     TableName: 'randomStuff',
-    IndexName: 'category-index',
+    IndexName: indexName,
     KeyConditionExpression: '#key = :value',
     ExpressionAttributeNames: {
-      '#key': 'category',
+      '#key': fieldName,
     },
     ExpressionAttributeValues: {
       ':value': { S: category },
@@ -95,7 +96,14 @@ export async function searchItems(category: string) {
   return []
 }
 
-export async function putItem(item: RandomStuffDynamoItem) {
+async function tryPutItem(item: RandomStuffDynamoItem) {
+  const params = getPutParams(item)
+  const command = new PutItemCommand(params)
+  const response = await db.send(command)
+  return response.$metadata
+}
+
+function getPutParams(item: RandomStuffDynamoItem) {
   const params: PutItemCommandInput = {
     TableName: 'randomStuff',
     Item: {
@@ -119,9 +127,26 @@ export async function putItem(item: RandomStuffDynamoItem) {
       },
     },
   }
-  const command = new PutItemCommand(params)
-  const resp = (await db.send(command)).$metadata
-  return resp
+  return params
+}
+
+export async function putItem(item: RandomStuffDynamoItem, retryCounter: number = 0) {
+  try {
+    if (retryCounter === 0) {
+      return tryPutItem(item)
+    }
+  } catch (err) {
+    console.error(err)
+    retryCounter++
+    await sleep(2000)
+    if (retryCounter < 2) {
+      console.warn(`dynamo::putItem retrying ${retryCounter}`)
+      return putItem(item, retryCounter)
+    } else {
+      console.error(`dynamo::putItem retried ${retryCounter} times. Operation failed.`)
+      throw new Error('dynamo::putItem retried ${retryCounter} times. Operation failed.', { cause: { PutItemCommand } })
+    }
+  }
 }
 export async function deleteItem(key: string) {
   const params: DeleteItemInput = {

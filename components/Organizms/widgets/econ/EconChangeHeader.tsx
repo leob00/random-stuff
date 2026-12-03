@@ -16,7 +16,7 @@ const EconChangeHeader = ({ last, reverseColor = false, showLabel = false }: { l
         <Typography variant='h6' color={color}>{`${numeral(last.ChangePercent).format('###,###,0.00')}%`}</Typography>
       </Box>
       <Box pt={1}>
-        <Typography variant='caption'>{`${dayjs(last.TradeDate).format('MM/DD/YYYY')}`}</Typography>
+        <Typography color='primary' variant='caption'>{`${dayjs(last.TradeDate).format('MM/DD/YYYY')}`}</Typography>
       </Box>
     </Box>
   )
