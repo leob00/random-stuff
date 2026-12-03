@@ -1,6 +1,6 @@
 'use client'
 import { Autocomplete, TextField, useTheme } from '@mui/material'
-import { ChangeEvent, useLayoutEffect, useRef, useState } from 'react'
+import { ChangeEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Option } from 'lib/AutoCompleteOptions'
 import { DropdownItem } from 'lib/models/dropdown'
 import { CasinoBlueTransparent } from 'components/themes/mainTheme'
@@ -60,6 +60,11 @@ const StaticAutoComplete = ({
   const handleTextChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     onChanged?.(event.target.value)
   }
+
+  useEffect(() => {
+    setSelected(selectedOption)
+  }, [])
+
   useLayoutEffect(() => {
     return () => {
       setSelected(null)
