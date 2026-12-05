@@ -1,9 +1,6 @@
 'use client'
-import { Box, Typography, useTheme } from '@mui/material'
-import NavigationButton from 'components/Atoms/Buttons/NavigationButton'
+import { Box } from '@mui/material'
 import { Paths } from './siteMap'
-import FadeIn from 'components/Atoms/Animations/FadeIn'
-import { CasinoBlueTransparent, DarkModeBlueTransparent } from 'components/themes/mainTheme'
 import { Navigation } from '../session/useSessionSettings'
 import { chunk } from 'lodash'
 import SiteMapCategoryDisplay from './SiteMapCategoryDisplay'
@@ -15,8 +12,6 @@ const GroupedHomeMenu = ({ all, recentRoutes, isAdmin }: { all: Navigation[]; re
     isAdmin ?? false,
   )
   const pathCategories = getPathCategories(reorderedPaths)
-
-  const theme = useTheme()
 
   return (
     <Box>

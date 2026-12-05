@@ -154,7 +154,7 @@ export function mapEconChartToStockHistory(symbol: string, rawData: EconomicData
     const h: StockHistoryItem = {
       Price: rawData[index].Value,
       Symbol: symbol,
-      TradeDate: dayjs(item.LastObservationDate).format('YYYY-MM-DD'),
+      TradeDate: dayjs(item.ObservationDate).format('YYYY-MM-DD'),
       Change: Number(change),
       ChangePercent: index === 0 ? 0 : calculateStockMovePercent(rawData[index].Value, change),
     }
