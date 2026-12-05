@@ -14,6 +14,7 @@ export interface EconomicDataItem {
   Notes: string
   Value: number
   FirstObservationDate?: string
+  ObservationDate?: string
   LastObservationDate?: string
   Chart: QlnLineChart | null
   criteria?: EconDataCriteria
