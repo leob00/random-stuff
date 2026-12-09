@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material'
 import ListHeader from 'components/Molecules/Lists/ListHeader'
 import { EconomicDataItem } from 'lib/backend/api/qln/qlnModels'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import EconLastPrevChange from '../widgets/econ/EconLastPrevChange'
 import { getEconDataReportByDateRange } from 'lib/backend/api/qln/qlnApi'
 import dayjs from 'dayjs'
@@ -64,6 +64,12 @@ const EconListItem = ({ item, expanded = false }: { item: EconomicDataItem; expa
     }
     fn()
   }, [selectedItem])
+
+  useLayoutEffect(() => {
+    return () => {
+      setSelectedItem(null)
+    }
+  }, [0])
 
   return (
     <Box>
