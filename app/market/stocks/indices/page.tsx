@@ -6,7 +6,6 @@ import Seo from 'components/Organizms/Seo'
 import StockIndicesPage from './StockIndicesPage'
 import OtherMarketsPageContextMenu from 'components/Molecules/Menus/OtherMarketsPageContextMenu'
 
-//export const revalidate = 1800 // Revalidate every 30 minutes
 export default async function Page() {
   return (
     <>

@@ -25,7 +25,7 @@ const ListHeaderStack = ({
   const StyledBox = styled(Stack)`
     & .MuiStack-root {
       background-color: ${theme.palette.primary.dark};
-      border-radius: 7px;
+      border-radius: 7.8px;
       padding: 0px;
     }
     & .MuiTypography-root {
@@ -37,6 +37,7 @@ const ListHeaderStack = ({
     return (
       <Stack direction={'row'} flexGrow={1}>
         <Box
+          //minHeight={40}
           px={2}
           py={1}
           width={'100%'}

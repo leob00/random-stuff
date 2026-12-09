@@ -21,16 +21,18 @@ const EconListItem = ({ item, expanded = false }: { item: EconomicDataItem; expa
     } else {
       setSelectedItem(clickedItem)
       setIsLoading(true)
-      const startYear = dayjs().subtract(10, 'years').year()
-
-      const lastObsYear = dayjs(clickedItem.LastObservationDate!).year()
-      const data = await getEconDataReportByDateRange(clickedItem.InternalId, dayjs().subtract(10, 'years').format(), dayjs().format())
-      const endDt = item.LastObservationDate!
-
+      let startYear = dayjs().subtract(10, 'years').year()
+      if (ustreasuries.includes(clickedItem.InternalId) || stockIndices.includes(clickedItem.InternalId)) {
+        startYear = dayjs().subtract(5, 'years').year()
+      }
       let startDt = dayjs().subtract(10, 'years').format()
-      if (ustreasuries.includes(item.InternalId) || stockIndices.includes(item.InternalId)) {
+      if (ustreasuries.includes(clickedItem.InternalId) || stockIndices.includes(clickedItem.InternalId)) {
         startDt = dayjs().subtract(5, 'years').format()
       }
+      const lastObsYear = dayjs(clickedItem.LastObservationDate!).year()
+      const data = await getEconDataReportByDateRange(clickedItem.InternalId, startDt, dayjs().format())
+      const endDt = item.LastObservationDate!
+
       data.criteria = {
         id: String(data.InternalId),
         startYear: startYear,
