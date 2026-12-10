@@ -21,10 +21,12 @@ const EconDataTable = ({ data }: { data: EconomicDataItem[] }) => {
   return (
     <>
       <Box>
-        <Box minHeight={60 * pageSize} pt={2}>
+        <Box minHeight={60 * pageSize}>
           {displayItems.map((item, i) => (
-            <Box key={item.InternalId} py={1}>
-              <EconListItem item={item} />
+            <Box key={item.InternalId}>
+              <Box pb={1}>
+                <EconListItem item={item} />
+              </Box>
               {i < displayItems.length - 1 && <HorizontalDivider />}
             </Box>
           ))}

@@ -86,7 +86,7 @@ const JobsLayout = ({ userClaim }: { userClaim: Claim }) => {
           </Box>
         )}
         {error && <QlnUsernameLoginForm onSuccess={handleLogin} />}
-        {isLoadingDetail && <ComponentLoader />}
+        {isLoadingDetail && <ComponentLoader mt={12} />}
         {data && claim && <JobList response={data} onJobSelected={handleItemClicked} selectedItem={selectedItem} setSelectedItem={setSelectedItem} />}
       </>
     </Box>
