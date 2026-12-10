@@ -28,9 +28,9 @@ const CommoditiesLayout = () => {
     <>
       {isValidating || (isLoading && <ComponentLoader pt={8} />)}
       {!isValidating && (
-        <Box py={2}>
+        <Box>
           {data && (
-            <Box pt={2} width={'100%'}>
+            <Box width={'100%'}>
               <StockTable stockList={data} marketCategory='commodities' showSummary userProfile={userProfile} />
             </Box>
           )}

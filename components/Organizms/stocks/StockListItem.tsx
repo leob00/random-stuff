@@ -140,7 +140,10 @@ const StockListItem = ({
           )}
           {marketCategory !== 'stocks' && (
             <Box pl={2.5}>
-              <Typography color='primary' variant='caption'>{`${dayjs(item.TradeDate).format('MM/DD/YYYY')}`}</Typography>
+              {marketCategory === 'commodities' && (
+                <Typography color='primary' variant='caption'>{`${dayjs(item.TradeDate).format('MM/DD/YYYY hh:mm A')}`}</Typography>
+              )}
+              {marketCategory === 'crypto' && <Typography color='primary' variant='caption'>{`${dayjs(item.TradeDate).format('MM/DD/YYYY')}`}</Typography>}
             </Box>
           )}
         </Box>
