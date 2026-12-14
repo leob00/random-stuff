@@ -2,10 +2,12 @@
 import { Box } from '@mui/material'
 import { useSwrHelper } from 'hooks/useSwrHelper'
 import { StockQuote } from 'lib/backend/api/models/zModels'
-import { serverGetFetch } from 'lib/backend/api/qln/qlnApi'
+import { executeStockAdvancedSearch, serverGetFetch } from 'lib/backend/api/qln/qlnApi'
 import { StockReportTypes } from 'lib/backend/api/qln/qlnModels'
 import StockReportDisplay from '../StockReportDisplay'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
+import { StockAdvancedSearchFilter } from '../advanced-search/advancedSearchFilter'
+import { orderBy } from 'lodash'
 
 interface Model {
   type: StockReportTypes
@@ -23,8 +25,23 @@ const StockReportsWrapper = ({ reportType }: { reportType: StockReportTypes }) =
       take = 2000
     }
     let days = 30
-    const report = await serverGetFetch(`/StockReports?id=${reportName}&take=${take}&days=${days}`)
-    result.items = report.Body as StockQuote[]
+    if (reportName === 'topmvgavg') {
+      const topMoverFilter: StockAdvancedSearchFilter = {
+        take: 100,
+        marketCap: {
+          includeLargeCap: true,
+          includeMegaCap: true,
+        },
+        movingAvg: {
+          days: 1,
+        },
+      }
+      const topMoversResp = await executeStockAdvancedSearch(topMoverFilter)
+      result.items = topMoversResp.Body as StockQuote[]
+    } else {
+      const report = await serverGetFetch(`/StockReports?id=${reportName}&take=${take}&days=${days}`)
+      result.items = report.Body as StockQuote[]
+    }
 
     return result
   }

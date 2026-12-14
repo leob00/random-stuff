@@ -10,6 +10,7 @@ interface Model {
 }
 
 const StockFields = ({ quote, fields }: { quote: StockQuote; fields: Array<keyof StockQuote> }) => {
+  const padRight = fields.length > 1
   const items = fields.map((m) => mapStockField(m, quote)).filter((f) => !!f.label)
   const nonLinked = items.filter((f) => f.label !== 'sector' && f.label !== 'industry' && !!f.val)
   const linked = items.filter((f) => f.label === 'sector' || (f.label === 'industry' && !!f.val))
@@ -20,8 +21,8 @@ const StockFields = ({ quote, fields }: { quote: StockQuote; fields: Array<keyof
         <Box display={'flex'} flexDirection={'column'} gap={1}>
           {nonLinked.map((field) => (
             <Box key={field.label} display={'flex'} gap={1}>
-              <Box minWidth={75}>
-                <Typography color='secondary' variant='body2' textAlign={'right'}>{`${field.label}:`}</Typography>
+              <Box minWidth={padRight ? 75 : 'unset'}>
+                <Typography color='secondary' variant='body2' textAlign={padRight ? 'right' : 'left'}>{`${field.label}:`}</Typography>
               </Box>
               <Box pr={2}>
                 <Typography color='info' variant='body2' textAlign={'left'} fontWeight={'bold'}>

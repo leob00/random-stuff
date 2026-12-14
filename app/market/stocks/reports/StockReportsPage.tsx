@@ -25,7 +25,7 @@ const StockReportsPage = ({ id }: { id: string }) => {
     <>
       <StockReportsDropdown selectedValue={selectedOption.value} />
       <Box py={2}>
-        {selectedOption.value !== 'topmvgavg' ? <StockReportsWrapper reportType={selectedOption.value as StockReportTypes} /> : <TopMovingAvg />}
+        <StockReportsWrapper reportType={selectedOption.value as StockReportTypes} />
       </Box>
     </>
   )

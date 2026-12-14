@@ -15,6 +15,7 @@ import Playground from 'components/Organizms/admin/sandbox/charts/Playground'
 import Framer from 'components/Organizms/sandbox/Framer'
 import ApiStream from 'components/Organizms/admin/stream/ApiStream'
 import DragAndDrop from 'components/Organizms/sandbox/DragAndDrop'
+import UiSandbox from 'components/Organizms/sandbox/UiSandbox'
 
 const SandboxPageDisplay = () => {
   const tabs: TabInfo[] = [
@@ -36,6 +37,9 @@ const SandboxPageDisplay = () => {
     },
     {
       title: 'Drag & Drop',
+    },
+    {
+      title: 'UI',
     },
   ]
   const [selectedTab, setSelectedTab] = useState(tabs[0].title)
@@ -74,6 +78,7 @@ const SandboxPageDisplay = () => {
           {selectedTab === 'Framer' && <Framer />}
           {selectedTab === 'Iterator' && <ListIteratorLayout />}
           {selectedTab === 'Drag & Drop' && <DragAndDrop />}
+          {selectedTab === 'UI' && <UiSandbox />}
         </Box>
       </ResponsiveContainer>
     </>

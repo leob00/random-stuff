@@ -9,6 +9,8 @@ const StockReportDisplay = ({ data, reportType }: { data: StockQuote[]; reportTy
   let field: keyof StockQuote | undefined = undefined
   let defaultSort: StockQuoteSort[] | undefined = undefined
   switch (reportType) {
+    case 'topmvgavg':
+      field = undefined
     case 'marketcapleaders':
       field = 'MarketCapShort'
       defaultSort = [{ key: 'MarketCap', direction: 'desc' }]
