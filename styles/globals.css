@@ -168,7 +168,7 @@
   background-color: red !important;
 } */
 .amplify-tabs [role='tablist'] {
-  background-color: #0a214c !important;
+  background-color: #010d20fa !important;
   display: none !important;
 }
 .amplify-tabs [role='tablist'] button {

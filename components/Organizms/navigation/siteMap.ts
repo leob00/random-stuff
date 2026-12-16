@@ -11,7 +11,6 @@ export type PathNames =
   | 'search'
   | 'goals'
   | 'notes'
-  | 'dashboard'
   | 'secrets'
   | 'chat with AI'
   | 'crypto'
@@ -224,12 +223,6 @@ export const flatSiteMap: Navigation[] = [
   {
     name: 'notes',
     path: '/personal/notes',
-    category: 'Personal',
-    isProtected: true,
-  },
-  {
-    name: 'dashboard',
-    path: '/dashboard',
     category: 'Personal',
     isProtected: true,
   },

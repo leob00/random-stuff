@@ -9,7 +9,7 @@ const NewsHeadline = ({ item }: { item: NewsItem }) => {
           <Link href={item.Link} target='_blank' sx={{ textDecoration: 'none' }}>
             <Typography
               variant='h4'
-              fontWeight={'bold'}
+              //fontWeight={'bold'}
               color='info'
               dangerouslySetInnerHTML={{ __html: `${item.Headline.replace('Pluralistic: ', '')}` }}
             ></Typography>

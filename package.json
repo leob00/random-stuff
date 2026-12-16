@@ -36,6 +36,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
+    "@fontsource-variable/mona-sans": "5.3.1",
     "@fontsource/roboto": "^4.5.5",
     "@hookform/resolvers": "^3.3.1",
     "@mui/icons-material": "^7.3.5",

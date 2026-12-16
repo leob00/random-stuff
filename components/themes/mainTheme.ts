@@ -4,7 +4,7 @@ import { ResponsiveFontSizesOptions } from '@mui/material/styles/responsiveFontS
 export const BlackTransparent: string = '#080808ef'
 export const Blue800: string = '#436ab6'
 export const LightBlue = '#446ab7'
-export const VeryLightBlue = '#aaccf0c2'
+export const VeryLightBlue = '#59a4f5f3'
 export const VeryLightBlueTransparent = '#b5d7fc91'
 export const VeryLightBlueOpaque = '#226db90e'
 export const VeryLightBlueOpaqueLight = '#3791f12f'
@@ -91,15 +91,13 @@ const lightPalette: PaletteOptions = {
 }
 
 export const typographyOptions: TypographyVariantsOptions = {
-  fontFamily: ['-apple-system', 'Inter', 'Helvetica', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
-  //fontFamily: ['JetBrains Mono', 'Tahoma', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
-  fontSize: 18,
-  fontWeightBold: 'bold',
+  //fontFamily: ['-apple-system', 'Mona Sans Variable', 'sans-serif', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
+  fontFamily: ['Mona Sans Variable', 'sans-serif', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
 
-  h1: { fontSize: '3.2rem', fontWeight: 500 }, // hero section title
+  h1: { fontSize: '2.6rem', fontWeight: 500 }, // hero section title
   h2: { fontSize: '2.4125rem', fontWeight: 500 }, // other section title
   h3: { fontSize: '2.115rem' },
-  h4: { fontSize: '1.72rem' },
+  h4: { fontSize: '1.711rem' },
   h5: { fontSize: '1.3rem' },
   h6: { fontSize: '1.2rem' },
   subtitle1: { fontSize: '1.275rem', fontWeight: 200 },

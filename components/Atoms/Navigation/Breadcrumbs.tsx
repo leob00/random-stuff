@@ -55,9 +55,7 @@ export const BasicBreadcrumbs = () => {
                       handleClick(route)
                     }}
                   >
-                    <Typography fontStyle={'italic'} fontFamily={'Tahoma'}>
-                      {route.breadcrumbName ?? route.name}
-                    </Typography>
+                    <Typography fontStyle={'italic'}>{route.breadcrumbName ?? route.name}</Typography>
                   </LinkButton>
                 ) : (
                   <FadeIn>
@@ -68,7 +66,6 @@ export const BasicBreadcrumbs = () => {
                     >
                       <Typography>{route.breadcrumbName ?? route.name}</Typography>
                     </LinkButton>
-                    {/* <NavigationButton category={route.category} name={route.name} path={route.path} /> */}
                   </FadeIn>
                 )}
 

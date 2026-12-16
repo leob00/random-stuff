@@ -87,7 +87,6 @@ export function getOptions(items: XyValues, raw: any[], isXSmall: boolean, palet
         fillColors: [lineColor],
       },
       style: {
-        //fontFamily: '-apple-system, Roboto',
         fontSize: '16px',
       },
 
