@@ -49,6 +49,7 @@ const QlnUsernameLoginForm = ({ onSuccess, onClose }: { onSuccess: (claims: Clai
     <>
       {isLoading && <ComponentLoader />}
       <FormDialog
+        minContentHeight={150}
         show={!showLoginSuccess}
         title={'Log in'}
         onCancel={() => {
