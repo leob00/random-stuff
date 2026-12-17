@@ -6,7 +6,7 @@ const ContextMenuAdmin = ({ text = 'admin' }: { text?: string }) => {
   return (
     <>
       <ListItemIcon>
-        <SupervisorAccountIcon fontSize='small' />
+        <SupervisorAccountIcon fontSize='small' color='primary' />
       </ListItemIcon>
       <ListItemText primary={text} />
     </>

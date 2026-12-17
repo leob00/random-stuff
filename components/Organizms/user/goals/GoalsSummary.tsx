@@ -4,6 +4,7 @@ import { BarChart } from 'components/Atoms/Charts/chartJs/barChartOptions'
 import GoalCharts from './GoalCharts'
 import OverdueTasks from './OverdueTasks'
 import { UserGoalAndTask } from './UserGoalsLayout'
+import { calculatePercent } from 'lib/util/numberUtil'
 
 const GoalsSummary = ({
   barChart,
@@ -17,6 +18,7 @@ const GoalsSummary = ({
   handleCloseSummary: () => void
 }) => {
   const filtered = goalTasks.filter((m) => !m.goal.deleteCompletedTasks)
+
   return (
     <>
       <Box pt={2}>

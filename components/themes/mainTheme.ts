@@ -14,7 +14,7 @@ export const DarkBlueTransparent = '#0b224ebb'
 export const FadedWhite = 'rgba(255, 255, 255, 0.2)'
 export const LightGrey = '#ecf2f1'
 export const BrightGreen = '#29aa29'
-export const DarkGreen = '#0d740d'
+export const DarkGreen = '#044404'
 export const TransparentGreen = '#0d740dad'
 export const TransparentBlue = '#446ab793'
 export const CasinoGreenTransparent = '#027902bb'
@@ -91,8 +91,10 @@ const lightPalette: PaletteOptions = {
 }
 
 export const typographyOptions: TypographyVariantsOptions = {
+  fontSize: 19,
   //fontFamily: ['-apple-system', 'Mona Sans Variable', 'sans-serif', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
-  fontFamily: ['Mona Sans Variable', 'sans-serif', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
+  //fontFamily: ['Mona Sans Variable', 'sans-serif', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
+  fontFamily: ['Inter Variable', 'sans-serif', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif', '"Apple Color Emoji"'].join(','),
 
   h1: { fontSize: '2.6rem', fontWeight: 500 }, // hero section title
   h2: { fontSize: '2.4125rem', fontWeight: 500 }, // other section title

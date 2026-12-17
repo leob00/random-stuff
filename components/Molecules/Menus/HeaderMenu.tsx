@@ -31,14 +31,14 @@ const HeaderMenu = ({
         {palette === 'light' ? (
           <>
             <ListItemIcon>
-              <DarkModeIcon fontSize='small' />
+              <DarkModeIcon fontSize='small' color='primary' />
             </ListItemIcon>
             <ListItemText primary='dark mode'></ListItemText>
           </>
         ) : (
           <>
             <ListItemIcon>
-              <LightModeIcon fontSize='small' />
+              <LightModeIcon fontSize='small' color='primary' />
             </ListItemIcon>
             <ListItemText primary='light mode'></ListItemText>
           </>

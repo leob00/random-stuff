@@ -29,8 +29,8 @@ const SentimentSummary = ({
 
   return (
     <Box>
-      <BorderedBox width={'100%'} minWidth={300} minHeight={513}>
-        <Box minWidth={300} minHeight={513}>
+      <BorderedBox>
+        <Box minWidth={320} minHeight={513}>
           <Box>
             <SummaryTitle title={`Daily Sentiment`} onRefresh={onRefresh} onGoToPage={onGoToPage} />
             <Typography variant='body2' textAlign={'center'}>{`${model.MarketDate ? dayjs(model.MarketDate).format('MM/DD/YYYY') : '-'}`}</Typography>

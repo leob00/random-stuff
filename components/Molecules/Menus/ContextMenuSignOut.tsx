@@ -6,7 +6,7 @@ const ContextMenuSignOut = ({ text = 'sign out' }: { text?: string }) => {
   return (
     <>
       <ListItemIcon>
-        <SignOutIcon fontSize='small' />
+        <SignOutIcon fontSize='small' color='primary' />
       </ListItemIcon>
       <ListItemText primary={text}></ListItemText>
     </>

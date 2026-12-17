@@ -64,13 +64,14 @@ const UserGoalsDisplay = ({ goalsAndTasks, username, onRefresh }: { goalsAndTask
     const filtered = goalsAndTasks.filter((m) => !m.goal.deleteCompletedTasks)
 
     const tasks = filtered.flatMap((m) => m.tasks)
-    const inProg = tasks.filter((e) => e.status !== 'completed')
-    const comp = tasks.filter((e) => e.status === 'completed').length
-    const pastDue = inProg.filter((e) => e.dueDate !== undefined && dayjs(e.dueDate).isBefore(dayjs())).length
+    const inProgCount = tasks.filter((e) => e.status !== 'completed')
+    const completeCount = tasks.filter((e) => e.status === 'completed').length
+    const pastDueCount = inProgCount.filter((e) => e.dueDate !== undefined && dayjs(e.dueDate).isBefore(dayjs())).length
+
     const barChart: BarChart = {
       colors: [CasinoRedTransparent, CasinoBlueTransparent, CasinoGreenTransparent],
       labels: ['past due', 'in progress', 'completed'],
-      numbers: [pastDue, inProg.length, comp],
+      numbers: [pastDueCount, inProgCount.length, completeCount],
     }
     setSummaryChart(barChart)
   }

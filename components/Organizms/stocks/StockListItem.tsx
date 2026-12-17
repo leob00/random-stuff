@@ -6,6 +6,7 @@ import {
   CasinoGreen,
   CasinoLightGrayTransparent,
   CasinoLimeTransparent,
+  DarkGreen,
   RedDarkMode,
   VeryLightBlue,
 } from 'components/themes/mainTheme'
@@ -203,7 +204,7 @@ export const getPositiveNegativeColor = (val?: number | null, mode: 'light' | 'd
   if (val < 0) {
     color = mode === 'light' ? CasinoDarkRedTransparent : RedDarkMode
   } else if (val > 0) {
-    color = mode === 'light' ? CasinoGreen : CasinoLimeTransparent
+    color = mode === 'light' ? DarkGreen : CasinoLimeTransparent
   }
 
   return color

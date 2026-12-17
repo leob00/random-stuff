@@ -48,7 +48,7 @@ const GoalsBarChartByStatus = ({ goalTasks }: { goalTasks: UserGoalAndTask[] }) 
 
   return (
     <Box>
-      <SimpleBarChart title='' barChart={barChart} yAxisDecorator='%' isHorizontal height={height} />
+      <SimpleBarChart title='' barChart={barChart} yAxisDecorator='%' height={height} />
     </Box>
   )
 }

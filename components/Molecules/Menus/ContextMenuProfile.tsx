@@ -6,7 +6,7 @@ const ContextMenuProfile = ({ text = 'profile' }: { text?: string }) => {
   return (
     <>
       <ListItemIcon>
-        <PersonIcon fontSize='small' />
+        <PersonIcon fontSize='small' color='primary' />
       </ListItemIcon>
       <ListItemText primary={text} />
     </>

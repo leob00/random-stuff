@@ -6,6 +6,7 @@ import darkTheme from './darkTheme'
 import mainTheme from './mainTheme'
 
 import '@fontsource-variable/mona-sans'
+import '@fontsource-variable/inter'
 import { useLocalStore } from 'lib/backend/store/useLocalStore'
 import Header from 'components/Header'
 import AppRouteTracker from 'components/Organizms/session/AppRouteTracker'
