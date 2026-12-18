@@ -13,13 +13,13 @@ const StockDetailsTab = ({ quote }: { quote: StockQuote }) => {
   return (
     <Box pb={2} pt={2}>
       <Box>
-        <StockFields fields={['MarketCapShort', 'PeRatio', 'Volume', 'AnnualDividendYield', 'TradeDate', 'Sector', 'Industry', 'Class']} quote={quote} />
+        <StockFields fields={['Class', 'MarketCapShort', 'PeRatio', 'Volume', 'AnnualDividendYield', 'TradeDate', 'Sector', 'Industry']} quote={quote} />
       </Box>
 
       {quote.Tags && quote.Tags.length > 0 && (
-        <Box pt={2}>
-          <Box display={'flex'} gap={2} flexWrap={'wrap'} flexDirection={{ xs: 'column', sm: 'row' }}>
-            <Typography variant={'body2'} color={'primary'}>{`tags:`}</Typography>
+        <Box pt={4}>
+          <Box display={'flex'} gap={2} flexWrap={'wrap'} flexDirection={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }}>
+            <Typography variant={'body2'} color={'secondary'}>{`tags:`}</Typography>
             {quote.Tags.map((tag) => (
               <Clickable
                 key={tag}

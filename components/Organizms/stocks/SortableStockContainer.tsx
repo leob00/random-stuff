@@ -6,7 +6,7 @@ import { orderBy } from 'lodash'
 import CustomSortAlert from './CustomSortAlert'
 import PagedStockTable from './PagedStockTable'
 import StocksCustomSortForm from './StocksCustomSortForm'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StockQuoteSort } from 'lib/backend/api/models/collections'
 import { useScrollTop } from 'components/Atoms/Boxes/useScrollTop'
 import ScrollTop from 'components/Atoms/Boxes/ScrollTop'
@@ -15,14 +15,12 @@ import { StockReportTypes } from 'lib/backend/api/qln/qlnModels'
 const SortableStockContainer = ({
   data,
   defaultSort,
-  featuredField,
-  reportType,
+  featuredFields,
   enableSortChange = true,
 }: {
   data: StockQuote[]
   defaultSort?: StockQuoteSort[]
-  featuredField?: keyof StockQuote
-  reportType?: StockReportTypes
+  featuredFields?: Array<keyof StockQuote>
   enableSortChange?: boolean
 }) => {
   const [showSortForm, setShowSortForm] = useState(false)
@@ -30,19 +28,11 @@ const SortableStockContainer = ({
   if (defaultSort) {
     defSort = defaultSort
   } else {
-    if (reportType === 'topmvgavg') {
-      //defSort = [{key: 'ChangePercent', direction: 'desc'}]
-    } else {
-      defSort = defaultSort ?? [{ key: 'MarketCap', direction: 'desc' }]
-    }
+    defSort = defaultSort ?? [{ key: 'MarketCap', direction: 'desc' }]
   }
 
   const [sort, setSort] = useState<StockQuoteSort[]>(defSort)
-  let fieldToFeature: Array<keyof StockQuote> = defSort.some((m) => m.key === 'MarketCap')
-    ? ['MarketCapShort']
-    : !!featuredField
-      ? [featuredField]
-      : ['MarketCapShort']
+  const fieldsToFeature: Array<keyof StockQuote> = featuredFields ?? ['MarketCapShort']
 
   const handleSortChange = (newSort?: StockQuoteSort[]) => {
     setShowSortForm(false)
@@ -62,6 +52,11 @@ const SortableStockContainer = ({
   const handlePageChange = () => {
     scroller.scroll()
   }
+
+  useEffect(() => {
+    setSort(defSort)
+  }, [])
+
   return (
     <>
       <ScrollTop scroller={scroller} marginTop={-2} />
@@ -72,7 +67,7 @@ const SortableStockContainer = ({
           </Box>
         </Box>
       )}
-      <PagedStockTable data={sortData()} pageSize={10} sort={sort} featuredFields={fieldToFeature} scrollOnPageChange onPageChanged={handlePageChange} />
+      <PagedStockTable data={sortData()} pageSize={10} sort={sort} featuredFields={fieldsToFeature} scrollOnPageChange onPageChanged={handlePageChange} />
       <FormDialog title='sort' show={showSortForm} onCancel={() => setShowSortForm(false)}>
         <StocksCustomSortForm result={sort} onSubmitted={handleSortChange} required />
       </FormDialog>

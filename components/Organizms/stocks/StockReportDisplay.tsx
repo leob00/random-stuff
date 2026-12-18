@@ -6,21 +6,23 @@ import SortableStockContainer from './SortableStockContainer'
 import { StockQuoteSort } from 'lib/backend/api/models/collections'
 
 const StockReportDisplay = ({ data, reportType }: { data: StockQuote[]; reportType: StockReportTypes }) => {
-  let field: keyof StockQuote | undefined = undefined
+  let fields: Array<keyof StockQuote> = []
   let defaultSort: StockQuoteSort[] | undefined = undefined
   switch (reportType) {
     case 'topmvgavg':
-      field = undefined
+      fields = ['MarketCapShort', 'Volume', 'Sector']
+      defaultSort = [{ key: 'ChangePercent', direction: 'desc' }]
+      break
     case 'marketcapleaders':
-      field = 'MarketCapShort'
+      fields = ['MarketCapShort', 'Volume', 'Sector']
       defaultSort = [{ key: 'MarketCap', direction: 'desc' }]
       break
     case 'volumeleaders':
-      field = 'Volume'
+      fields = ['Volume', 'MarketCapShort', 'Sector']
       defaultSort = [{ key: 'Volume', direction: 'desc' }]
       break
     case 'indicesAndEtfs':
-      field = 'Volume'
+      fields = ['Volume']
       defaultSort = [{ key: 'ChangePercent', direction: 'desc' }]
       break
   }
@@ -30,7 +32,7 @@ const StockReportDisplay = ({ data, reportType }: { data: StockQuote[]; reportTy
   return (
     <>
       <ScrollTop scroller={scroller} marginTop={-22} />
-      <SortableStockContainer key={reportType} data={data} defaultSort={defaultSort} featuredField={field} reportType={reportType} enableSortChange={false} />
+      <SortableStockContainer key={reportType} data={data} defaultSort={defaultSort} featuredFields={fields} enableSortChange={false} />
     </>
   )
 }

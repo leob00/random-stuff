@@ -37,7 +37,15 @@ const StockReportsWrapper = ({ reportType }: { reportType: StockReportTypes }) =
         },
       }
       const topMoversResp = await executeStockAdvancedSearch(topMoverFilter)
-      result.items = topMoversResp.Body as StockQuote[]
+      const tmva = topMoversResp.Body as StockQuote[]
+      const sorted = orderBy(
+        tmva,
+        (e) => {
+          return Math.abs(e.ChangePercent)
+        },
+        ['desc'],
+      )
+      result.items = sorted
     } else {
       const report = await serverGetFetch(`/StockReports?id=${reportName}&take=${take}&days=${days}`)
       result.items = report.Body as StockQuote[]
