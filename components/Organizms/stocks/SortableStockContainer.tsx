@@ -59,7 +59,7 @@ const SortableStockContainer = ({
 
   return (
     <>
-      <ScrollTop scroller={scroller} marginTop={-2} />
+      <ScrollTop scroller={scroller} marginTop={-16} />
       {enableSortChange && (
         <Box display='flex' justifyContent={'space-between'}>
           <Box flexGrow={1}>

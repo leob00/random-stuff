@@ -17,9 +17,7 @@ import FullStockDetail from 'components/Organizms/stocks/FullStockDetail'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
 import TopMoversSummary from './summary/stocks/TopMoversSummary'
 import BorderedBox from 'components/Atoms/Boxes/BorderedBox'
-import { useProfileValidator } from 'hooks/auth/useProfileValidator'
 import VolumeLeadersSummary from './summary/stocks/VolumeLeadersSummary'
-import TopSectorsSummary from './summary/stocks/TopSectorsSummary'
 import { getMapFromArray } from 'lib/util/collectionsNative'
 import dayjs from 'dayjs'
 import FormDialog from 'components/Atoms/Dialogs/FormDialog'
@@ -115,14 +113,13 @@ const StocksPageLayout = ({ userProfile, lookupData }: { userProfile: UserProfil
       )}
       {isLoading && <ComponentLoader />}
       {searchedQuote && (
-        <FormDialog title='' show={!!searchedQuote} onCancel={handleCloseQuoteDialog} minContentHeight={1200} fullScreen>
+        <FormDialog title={`Symbol: ${searchedQuote.Symbol}`} show={!!searchedQuote} onCancel={handleCloseQuoteDialog} minContentHeight={1200} fullScreen>
           <FullStockDetail showCloseButtons={false} item={searchedQuote} onClose={handleCloseQuoteDialog} />
         </FormDialog>
       )}
       <TabList tabs={tabs} onSetTab={handleSelectTab} selectedTab={selectedTab.index ?? 0} />
 
       <>
-        {/* <ScrollIntoView enabled={viewPortSize === 'sm'} margin={-13} /> */}
         {selectedTab.index === 0 && <Box>{searchedStocks && <CommunityStocksRecentLayout data={searchedStocks} onRefresh={handleRefreshRecent} />}</Box>}
         {selectedTab.index === 1 && <CommunityStocksWrapper data={winners} onRefresh={handleRefreshRecent} />}
         {selectedTab.index === 2 && <CommunityStocksWrapper data={losers} onRefresh={handleRefreshRecent} />}

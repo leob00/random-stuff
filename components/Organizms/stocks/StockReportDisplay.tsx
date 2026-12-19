@@ -10,19 +10,19 @@ const StockReportDisplay = ({ data, reportType }: { data: StockQuote[]; reportTy
   let defaultSort: StockQuoteSort[] | undefined = undefined
   switch (reportType) {
     case 'topmvgavg':
-      fields = ['MarketCapShort', 'Volume', 'Sector']
+      fields = ['MarketCapShort', 'PeRatio', 'Volume', 'Sector']
       defaultSort = [{ key: 'ChangePercent', direction: 'desc' }]
       break
     case 'marketcapleaders':
-      fields = ['MarketCapShort', 'Volume', 'Sector']
+      fields = ['MarketCapShort', 'PeRatio', 'Volume', 'Sector']
       defaultSort = [{ key: 'MarketCap', direction: 'desc' }]
       break
     case 'volumeleaders':
-      fields = ['Volume', 'MarketCapShort', 'Sector']
+      fields = ['Volume', 'MarketCapShort', 'PeRatio', 'Sector']
       defaultSort = [{ key: 'Volume', direction: 'desc' }]
       break
     case 'indicesAndEtfs':
-      fields = ['Volume']
+      fields = ['Volume', 'Sector']
       defaultSort = [{ key: 'ChangePercent', direction: 'desc' }]
       break
   }

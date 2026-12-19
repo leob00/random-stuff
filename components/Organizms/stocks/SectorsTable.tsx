@@ -85,11 +85,10 @@ const SectorsTable = ({ data, category }: { data: SectorIndustry[]; category: st
                   <TableCell>
                     <Box display={'flext'} gap={2} alignItems={'center'}>
                       <Clickable onClicked={() => handleItemClick(item)}>
-                        <Typography variant='body2' color='info' fontWeight={'bold'}>{`${item.Name}`}</Typography>
+                        <Typography variant='body2' color='info'>{`${item.Name}`}</Typography>
                       </Clickable>
                       <Typography variant='caption'>{`count: ${item.StockCount}`}</Typography>
                     </Box>
-                    {/* <Clickable onClicked={() => handleItemClick(item)}>{item.Name} </Clickable> */}
                   </TableCell>
                   <TableCell>
                     <Typography color={getPositiveNegativeColor(item.MovingAvg1, theme.palette.mode)}>{`${numeral(item.MovingAvg1).format(
