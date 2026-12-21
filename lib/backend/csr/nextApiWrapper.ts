@@ -83,7 +83,7 @@ export async function putUserProfile(item: UserProfile) {
   const putRequest: SignedRequest = {
     data: encryptBody(req),
   }
-  await postBody(`/api/aws/dynamo/item`, 'PUT', putRequest)
+  return postBody(`/api/aws/dynamo/item`, 'PUT', putRequest)
 }
 
 export async function putUserNoteTitles(username: string, item: UserNote[]) {

@@ -12,7 +12,6 @@ import { useProfileValidator } from 'hooks/auth/useProfileValidator'
 import { useUserController } from 'hooks/userController'
 import { UserPin } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { putUserProfile } from 'lib/backend/csr/nextApiWrapper'
-import { sleep } from 'lib/util/timers'
 import { useRouter } from 'next/navigation'
 import { useLayoutEffect, useState } from 'react'
 
@@ -26,12 +25,17 @@ const PinEntry = () => {
   const handlePinValidated = async (pin: UserPin) => {
     if (userProfile) {
       setIsLoading(true)
-      const newProfile = { ...userProfile, pin: pin }
-      setProfile(newProfile)
-      await putUserProfile(newProfile)
-      await sleep(1000)
-      setIsLoading(false)
-      router.push('/personal/secrets')
+      try {
+        const newProfile = { ...userProfile, pin }
+        const savedProfile = await putUserProfile(newProfile)
+        if (!savedProfile) {
+          throw new Error('Failed to save the validated PIN timestamp')
+        }
+        await setProfile(newProfile)
+        router.replace('/personal/secrets')
+      } finally {
+        setIsLoading(false)
+      }
     }
   }
   useLayoutEffect(() => {

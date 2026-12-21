@@ -20,7 +20,7 @@ const EnterPinDialog = ({
 }: {
   show: boolean
   userProfile: UserProfile
-  onConfirm: (userPin: UserPin) => void
+  onConfirm: (userPin: UserPin) => void | Promise<void>
   onCancel: () => void
 }) => {
   const [error, setError] = useState('')
@@ -37,7 +37,13 @@ const EnterPinDialog = ({
         const updatedPin = { ...userProfile.pin!, lastEnterDate: getUtcNow().format() }
         setError('')
         setIsLoading(true)
-        onConfirm(updatedPin)
+        try {
+          await onConfirm(updatedPin)
+        } catch (err) {
+          console.error('Unable to save validated PIN', err)
+          setError('unable to save pin validation. please try again.')
+          setIsLoading(false)
+        }
       } else {
         setError('incorrect pin')
         setIsLoading(false)

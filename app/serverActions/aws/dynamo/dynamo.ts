@@ -19,7 +19,7 @@ const db = new DynamoDBClient({
   credentials: awsCreds,
 })
 
-export async function getItem(key: DynamoKeys) {
+export async function getItem(key: DynamoKeys, consistentRead: boolean = false) {
   const emptyResult: RandomStuffDynamoItem = {
     key: key,
     data: '',
@@ -31,6 +31,7 @@ export async function getItem(key: DynamoKeys) {
       },
     },
     TableName: 'randomStuff',
+    ConsistentRead: consistentRead,
   }
 
   const command = new GetItemCommand(params)
@@ -55,8 +56,8 @@ export async function getItem(key: DynamoKeys) {
 
   return emptyResult
 }
-export async function getItemData<T>(key: string) {
-  const item = await getItem(key)
+export async function getItemData<T>(key: string, consistentRead: boolean = false) {
+  const item = await getItem(key, consistentRead)
   if (item.data) {
     return JSON.parse(item.data) as T
   }

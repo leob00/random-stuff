@@ -25,7 +25,7 @@ async function getData() {
   const ticket = await getUserSSRAppRouteApi()
 
   if (ticket) {
-    const profile = await getItemData<UserProfile>(constructUserProfileKey(ticket.email))
+    const profile = await getItemData<UserProfile>(constructUserProfileKey(ticket.email), true)
     if (profile) {
       result.createPin = !profile.pin
       if (profile.pin) {
