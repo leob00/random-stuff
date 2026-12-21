@@ -3,8 +3,8 @@ import { getRandomLoaderText } from 'lib/randomLoaderText'
 import React, { useEffect, useReducer } from 'react'
 import { Model, warmupReducer } from 'lib/reducers/warmupReducer'
 import CenterStack from './CenterStack'
-import NonSSRWrapper from 'components/Organizms/NonSSRWrapper'
 import BackdropLoader from './Loaders/BackdropLoader'
+import ComponentLoader from './Loaders/ComponentLoader'
 
 const WarmupBox = ({ text }: { text?: string }) => {
   const defaultModel: Model = {
@@ -26,7 +26,7 @@ const WarmupBox = ({ text }: { text?: string }) => {
   }, [model.message, text])
   return (
     <>
-      <BackdropLoader />
+      <ComponentLoader />
       <Box pt={1}>
         <CenterStack>
           <Typography variant='body1' color={'secondary'}>

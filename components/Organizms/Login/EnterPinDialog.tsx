@@ -25,7 +25,7 @@ const EnterPinDialog = ({
 }) => {
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
-  const asPath = usePathname()
+
   const handleClose = async () => {
     onCancel()
   }

@@ -4,14 +4,13 @@ import { SecretsUiModel } from './SecretsPage'
 import { useProfileValidator } from 'hooks/auth/useProfileValidator'
 import PleaseLogin from 'components/Molecules/PleaseLogin'
 import SecretsTable from 'components/Organizms/user/secrets/SecretsTable'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { UserSecret } from 'lib/backend/api/models/zModels'
 import { usePolling } from 'hooks/usePolling'
 import { getUtcNow } from 'lib/util/dateUtil'
 import dayjs from 'dayjs'
 import { usePathname, useRouter } from 'next/navigation'
 import { getUserSecrets } from 'lib/backend/csr/nextApiWrapper'
-import PrimaryButton from 'components/Atoms/Buttons/PrimaryButton'
 import EditSecret from 'components/Organizms/user/secrets/EditSecret'
 import SuccessButton from 'components/Atoms/Buttons/SuccessButton'
 
@@ -28,7 +27,7 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
     setFilter(text)
   }
 
-  const { pollCounter, stop } = usePolling(60000)
+  const { pollCounter, stop, start, isStopped } = usePolling(60000)
 
   const handleRevalidate = async () => {
     const newResults = await getUserSecrets()
@@ -43,10 +42,14 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
       if (expDate.isBefore(utcNow)) {
         stop()
         router.push(`/account/profile/pin/validate?target=${encodeURIComponent(pathName ?? '')}`)
+      } else {
+        if (isStopped) {
+          start()
+        }
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pollCounter])
+  }, [pollCounter, userProfile, data])
 
   return (
     <Box py={2}>

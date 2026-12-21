@@ -12,8 +12,9 @@ import { useProfileValidator } from 'hooks/auth/useProfileValidator'
 import { useUserController } from 'hooks/userController'
 import { UserPin } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { putUserProfile } from 'lib/backend/csr/nextApiWrapper'
+import { sleep } from 'lib/util/timers'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 
 const PinEntry = () => {
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
@@ -28,10 +29,17 @@ const PinEntry = () => {
       const newProfile = { ...userProfile, pin: pin }
       setProfile(newProfile)
       await putUserProfile(newProfile)
+      await sleep(1000)
       setIsLoading(false)
       router.push('/personal/secrets')
     }
   }
+  useLayoutEffect(() => {
+    return () => {
+      setIsLoading(false)
+      setShowPinEntry(false)
+    }
+  }, [])
 
   return (
     <Box>
@@ -41,7 +49,9 @@ const PinEntry = () => {
           {!userProfile && <PleaseLogin />}
           {userProfile && (
             <>
-              <EnterPinDialog show={showPinEntry} userProfile={userProfile} onCancel={() => setShowPinEntry(false)} onConfirm={handlePinValidated} />
+              {showPinEntry && (
+                <EnterPinDialog show={showPinEntry} userProfile={userProfile} onCancel={() => setShowPinEntry(false)} onConfirm={handlePinValidated} />
+              )}
               <Box p={2} border={`1px solid ${CasinoGrayTransparent}`} borderRadius={2}>
                 <CenteredHeader title='Pin required' description='please enter your pin to proceed.' />
                 <CenterStack>
