@@ -35,7 +35,14 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
   }
 
   useEffect(() => {
+    if (isValidatingProfile) {
+      return
+    }
     if (userProfile) {
+      if (!userProfile.pin) {
+        router.push('/account/profile')
+        return
+      }
       const utcNow = getUtcNow()
 
       const expDate = dayjs(userProfile.pin!.lastEnterDate).add(10, 'minutes')
@@ -49,7 +56,7 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pollCounter, userProfile, data])
+  }, [isValidatingProfile, pollCounter, userProfile?.pin])
 
   return (
     <Box py={2}>

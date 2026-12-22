@@ -14,6 +14,7 @@ export type SecretsUiModel = {
   enterPin: boolean
   createPin: boolean
   pinLastEnterDate?: string
+  redirectUrl?: string
 }
 
 async function getData() {
@@ -34,14 +35,14 @@ async function getData() {
         const expDate = dayjs(profile.pin.lastEnterDate).add(10, 'minutes')
         if (expDate.isBefore(utcNow)) {
           result.enterPin = true
-          redirect(`/account/profile/pin/validate?target=${encodeURIComponent('/personal/secrets')}`)
+          result.redirectUrl = `/account/profile/pin/validate?target=${encodeURIComponent('/personal/secrets')}`
         } else {
           const secretsResponse = await searchItems(constructUserSecretSecondaryKey(profile.username))
           const secrets = userSecretArraySchema.parse(secretsResponse.map((item) => JSON.parse(item.data)))
           result.results = secrets
         }
       } else {
-        redirect('/account/profile')
+        result.redirectUrl = '/account/profile'
       }
     }
   }
@@ -51,6 +52,9 @@ async function getData() {
 
 export default async function SecretsPage() {
   const data = await getData()
+  if (data.redirectUrl) {
+    redirect(data.redirectUrl)
+  }
   return (
     <Box>
       <SecretsDisplay data={data} />

@@ -6,8 +6,6 @@ import HomePage from './HomePage'
 import { Metadata } from 'next'
 import { ogImagePath } from 'lib/backend/seo/seoSettings'
 
-//export const dynamic = 'force-dynamic' // disable cache
-
 export const metadata: Metadata = {
   title: 'Random Stuff - Home',
   description: 'Recipes, news, stocks, and more',

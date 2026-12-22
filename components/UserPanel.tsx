@@ -39,7 +39,7 @@ const UserPanel = ({ palette, onChangePalette }: { palette: 'light' | 'dark'; on
         await setTicket(null)
         await setProfile(null)
         saveClaims([])
-        router.push(`/login`)
+        //router.push(`/login`)
         break
       case 'signedIn':
         if (ticket) {

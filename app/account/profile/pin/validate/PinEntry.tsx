@@ -13,12 +13,12 @@ import { useUserController } from 'hooks/userController'
 import { UserPin } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { putUserProfile } from 'lib/backend/csr/nextApiWrapper'
 import { useRouter } from 'next/navigation'
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
 const PinEntry = () => {
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
   const { setProfile } = useUserController()
-  const [showPinEntry, setShowPinEntry] = useState(true)
+  const [showPinEntry, setShowPinEntry] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
@@ -32,12 +32,13 @@ const PinEntry = () => {
           throw new Error('Failed to save the validated PIN timestamp')
         }
         await setProfile(newProfile)
-        router.replace('/personal/secrets')
+        router.push('/personal/secrets')
       } finally {
         setIsLoading(false)
       }
     }
   }
+
   useLayoutEffect(() => {
     return () => {
       setIsLoading(false)
