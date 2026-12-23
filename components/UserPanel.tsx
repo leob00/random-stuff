@@ -5,7 +5,7 @@ import { useUserController } from 'hooks/userController'
 import { UserProfile } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { constructUserProfileKey } from 'lib/backend/api/aws/util'
 import { AmplifyUser, getRolesFromAmplifyUser, getUserCSR, userHasRole } from 'lib/backend/auth/userUtil'
-import { getUserProfile, putUserProfile } from 'lib/backend/csr/nextApiWrapper'
+import { expireUserPinValidation, getUserProfile, putUserProfile } from 'lib/backend/csr/nextApiWrapper'
 import { useSessionStore } from 'lib/backend/store/useSessionStore'
 import HeaderMenu from './Molecules/Menus/HeaderMenu'
 import { AuthUser, signOut as amplifySignOut, fetchUserAttributes } from 'aws-amplify/auth'
@@ -21,11 +21,15 @@ export type HubPayload = {
 }
 
 const UserPanel = ({ palette, onChangePalette }: { palette: 'light' | 'dark'; onChangePalette: () => void }) => {
-  const { ticket, setTicket, setProfile } = useUserController()
+  const { ticket, authProfile, setTicket, setProfile } = useUserController()
   const { claims, saveClaims } = useSessionStore()
   const router = useRouter()
   const signOut = async () => {
     try {
+      const profile = authProfile ?? (ticket ? ((await getUserProfile(ticket.email)) as UserProfile | null) : null)
+      if (profile?.pin) {
+        await setProfile(await expireUserPinValidation(profile))
+      }
       await amplifySignOut()
     } catch (err) {
       console.error(err)

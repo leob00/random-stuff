@@ -86,6 +86,25 @@ export async function putUserProfile(item: UserProfile) {
   return postBody(`/api/aws/dynamo/item`, 'PUT', putRequest)
 }
 
+export async function expireUserPinValidation(item: UserProfile) {
+  if (!item.pin) {
+    return item
+  }
+
+  const expiredProfile = {
+    ...item,
+    pin: {
+      ...item.pin,
+      lastEnterDate: getUtcNow().subtract(11, 'minutes').format(),
+    },
+  }
+  const savedProfile = await putUserProfile(expiredProfile)
+  if (!savedProfile) {
+    throw new Error('Failed to expire the PIN validation timestamp')
+  }
+  return expiredProfile
+}
+
 export async function putUserNoteTitles(username: string, item: UserNote[]) {
   const id = constructUserNoteTitlesKey(username)
   let req: RandomStuffDynamoItem = {

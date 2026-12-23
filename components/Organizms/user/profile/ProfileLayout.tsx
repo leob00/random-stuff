@@ -12,6 +12,7 @@ import ResetPasswordLayout from './ResetPasswordLayout'
 import DangerButton from 'components/Atoms/Buttons/DangerButton'
 import ConfirmDeleteDialog from 'components/Atoms/Dialogs/ConfirmDeleteDialog'
 import { signOutUser } from 'lib/backend/auth/userUtil'
+import { expireUserPinValidation } from 'lib/backend/csr/nextApiWrapper'
 import SecondaryButton from 'components/Atoms/Buttons/SecondaryButton'
 import HorizontalDivider from 'components/Atoms/Dividers/HorizontalDivider'
 import SignOutIcon from '@mui/icons-material/Logout'
@@ -64,6 +65,7 @@ const ProfileLayout = ({ userProfile }: { userProfile: UserProfile }) => {
 
   const handleSignOut = async () => {
     try {
+      await setProfile(await expireUserPinValidation(userProfile))
       await signOutUser()
       router.push('/login')
     } catch (error) {

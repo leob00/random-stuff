@@ -9,7 +9,6 @@ export const { runWithAmplifyServerContext } = createServerRunner({
   config: amplifyConfig,
 })
 export async function getUserSSRAppRouteApi() {
-  Amplify.configure(amplifyConfig, { ssr: true })
   try {
     const user = await runWithAmplifyServerContext({
       nextServerContext: { cookies }, // { request: req, response: res },
@@ -32,7 +31,7 @@ export async function getUserSSRAppRouteApi() {
     }
     return result
   } catch (err) {
-    console.error('getUserSSRAppRouteApi:: user is not logged in')
+    console.log('getUserSSRAppRouteApi:: user is not logged in')
     return null
   }
 }

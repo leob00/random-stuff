@@ -35,17 +35,20 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
   }
 
   useEffect(() => {
+    if (data.redirectUrl) {
+      router.replace(data.redirectUrl)
+      return
+    }
     if (isValidatingProfile) {
       return
     }
     if (userProfile) {
-      if (!userProfile.pin) {
-        router.push('/account/profile')
+      if (!data.pinLastEnterDate) {
         return
       }
       const utcNow = getUtcNow()
 
-      const expDate = dayjs(userProfile.pin!.lastEnterDate).add(10, 'minutes')
+      const expDate = dayjs(data.pinLastEnterDate).add(10, 'minutes')
       if (expDate.isBefore(utcNow)) {
         stop()
         router.push(`/account/profile/pin/validate?target=${encodeURIComponent(pathName ?? '')}`)
@@ -56,7 +59,11 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isValidatingProfile, pollCounter, userProfile?.pin])
+  }, [isValidatingProfile, pollCounter, userProfile?.pin, data.pinLastEnterDate, data.redirectUrl])
+
+  if (data.redirectUrl) {
+    return null
+  }
 
   return (
     <Box py={2}>

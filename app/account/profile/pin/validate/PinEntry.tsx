@@ -10,6 +10,7 @@ import EnterPinDialog from 'components/Organizms/Login/EnterPinDialog'
 import { CasinoGrayTransparent } from 'components/themes/mainTheme'
 import { useProfileValidator } from 'hooks/auth/useProfileValidator'
 import { useUserController } from 'hooks/userController'
+import { revalidateSecretsPage } from 'app/serverActions/personal/secrets'
 import { UserPin } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { putUserProfile } from 'lib/backend/csr/nextApiWrapper'
 import { useRouter } from 'next/navigation'
@@ -32,6 +33,7 @@ const PinEntry = () => {
           throw new Error('Failed to save the validated PIN timestamp')
         }
         await setProfile(newProfile)
+        await revalidateSecretsPage()
         router.push('/personal/secrets')
       } finally {
         setIsLoading(false)
