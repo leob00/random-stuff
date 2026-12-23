@@ -35,13 +35,14 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
   }
 
   useEffect(() => {
+    if (isValidatingProfile) {
+      return
+    }
     if (data.redirectUrl) {
       router.replace(data.redirectUrl)
       return
     }
-    if (isValidatingProfile) {
-      return
-    }
+
     if (userProfile) {
       if (!data.pinLastEnterDate) {
         return
@@ -58,8 +59,9 @@ const SecretsDisplay = ({ data }: { data: SecretsUiModel }) => {
         }
       }
     }
+    setAllResults(data.results)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isValidatingProfile, pollCounter, userProfile?.pin, data.pinLastEnterDate, data.redirectUrl])
+  }, [data.results, isValidatingProfile, pollCounter, userProfile?.pin, data.pinLastEnterDate, data.redirectUrl])
 
   if (data.redirectUrl) {
     return null

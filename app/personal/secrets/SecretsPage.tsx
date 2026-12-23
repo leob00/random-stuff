@@ -16,42 +16,44 @@ export type SecretsUiModel = {
   pinLastEnterDate?: string
   redirectUrl?: string
 }
+async function getData() {
+  const result: SecretsUiModel = {
+    createPin: false,
+    enterPin: false,
+    results: [],
+  }
+  const ticket = await getUserSSRAppRouteApi()
 
-export default async function SecretsPage() {
-  await connection()
-  async function getData() {
-    const result: SecretsUiModel = {
-      createPin: false,
-      enterPin: false,
-      results: [],
-    }
-    const ticket = await getUserSSRAppRouteApi()
-
-    if (ticket) {
-      const profile = await getItemData<UserProfile>(constructUserProfileKey(ticket.email), true)
-      if (profile) {
-        result.createPin = !profile.pin
-        if (profile.pin) {
-          const utcNow = getUtcNow()
-          result.pinLastEnterDate = profile.pin.lastEnterDate
-          const expDate = dayjs(profile.pin.lastEnterDate).add(10, 'minutes')
-          if (expDate.isBefore(utcNow)) {
-            result.enterPin = true
-            result.redirectUrl = `/account/profile/pin/validate?target=${encodeURIComponent('/personal/secrets')}`
-          } else {
-            const secretsResponse = await searchItems(constructUserSecretSecondaryKey(profile.username))
-            const secrets = userSecretArraySchema.parse(secretsResponse.map((item) => JSON.parse(item.data)))
-            result.results = secrets
-          }
+  if (ticket) {
+    const profile = await getItemData<UserProfile>(constructUserProfileKey(ticket.email), true)
+    if (profile) {
+      result.createPin = !profile.pin
+      if (profile.pin) {
+        const utcNow = getUtcNow()
+        result.pinLastEnterDate = profile.pin.lastEnterDate
+        const expDate = dayjs(profile.pin.lastEnterDate).add(10, 'minutes')
+        if (expDate.isBefore(utcNow)) {
+          result.enterPin = true
+          result.redirectUrl = `/account/profile/pin/validate?target=${encodeURIComponent('/personal/secrets')}`
         } else {
-          result.redirectUrl = '/account/profile'
+          const secretsResponse = await searchItems(constructUserSecretSecondaryKey(profile.username))
+          const secrets = userSecretArraySchema.parse(secretsResponse.map((item) => JSON.parse(item.data)))
+          result.results = secrets
         }
+      } else {
+        result.redirectUrl = '/account/profile'
       }
     }
-
-    return result
   }
+
+  return result
+}
+export default async function SecretsPage() {
+  await connection()
+
   const data = await getData()
+  if (data.results.length === 0) {
+  }
   return (
     <Box>
       <SecretsDisplay data={data} />
