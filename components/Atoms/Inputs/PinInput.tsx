@@ -1,13 +1,25 @@
 import { Alert, Box, TextField, Typography } from '@mui/material'
 import CenterStack from '../CenterStack'
 import { useEffect, useRef, useState } from 'react'
+import { validateUserPin } from 'lib/backend/csr/nextApiWrapper'
 
-const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: (text: string) => void }) => {
+type EnteredPin = number | null
+
+const PinInput = ({
+  setFocus,
+  onConfirmed,
+  onValidated,
+}: {
+  setFocus?: boolean
+  onConfirmed?: (text: string) => void
+  onValidated?: (text: string) => void
+}) => {
   const pin1Ref = useRef<HTMLInputElement | null>(null)
   const pin2Ref = useRef<HTMLInputElement | null>(null)
   const pin3Ref = useRef<HTMLInputElement | null>(null)
   const pin4Ref = useRef<HTMLInputElement | null>(null)
   const [error, setError] = useState('')
+  const [enteredPinNumbers, setEnteredPinNumbers] = useState<EnteredPin[]>([null, null, null, null])
 
   const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
     if (e.target.value.length > 0) {
@@ -16,6 +28,13 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
   }
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setError('')
+    const missing = enteredPinNumbers.filter((m) => m === null)
+    if (missing.length > 0) {
+      setError('invalid pin')
+      clearAll()
+      return
+    }
     const isValid =
       validateEntry(pin1Ref.current?.value) &&
       validateEntry(pin2Ref.current?.value) &&
@@ -23,14 +42,23 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
       validateEntry(e.currentTarget.value)
     if (isValid) {
       const pin = `${pin1Ref.current?.value}${pin2Ref.current?.value}${pin3Ref.current?.value}${pin4Ref.current?.value}`
-      onConfirmed(pin)
+      if (onValidated) {
+      } else {
+        onConfirmed?.(pin)
+      }
     } else {
       setError('invalid pin')
-      pin1Ref.current!.value = ''
-      pin2Ref.current!.value = ''
-      pin3Ref.current!.value = ''
-      e.currentTarget.defaultValue = ''
-      pin1Ref.current!.focus()
+      clearAll()
+      if (pin1Ref.current) {
+        pin1Ref.current.focus()
+      }
+    }
+    clearAll()
+  }
+  const clearAll = () => {
+    setEnteredPinNumbers([null, null, null, null])
+    if (pin1Ref.current) {
+      pin1Ref.current.focus()
     }
   }
 
@@ -45,44 +73,64 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
 
   const handlePin1Change = (e: React.ChangeEvent<HTMLInputElement>) => {
     const valid = validateEntry(e.currentTarget.value)
+    let newNumbers = [...enteredPinNumbers]
     if (!valid) {
+      newNumbers[0] = null
       pin1Ref.current!.value = ''
-      e.currentTarget.focus()
+      clearAll()
     } else {
       if (pin2Ref.current) {
-        pin2Ref.current.value = ''
+        newNumbers = [Number(e.currentTarget.value), null, null, null]
+        setEnteredPinNumbers(newNumbers)
         pin2Ref.current.focus()
       }
     }
   }
   const handlePin2Change = (e: React.ChangeEvent<HTMLInputElement>) => {
     const valid = validateEntry(e.currentTarget.value)
+    const newNumbers = [...enteredPinNumbers]
     if (!valid) {
       pin2Ref.current!.value = ''
+      pin2Ref.current!.focus()
+      newNumbers[1] = null
+      newNumbers[2] = null
+      newNumbers[3] = null
     } else {
       if (pin3Ref.current) {
+        newNumbers[1] = Number(e.currentTarget.value)
         pin3Ref.current.value = ''
         pin3Ref.current.focus()
       }
     }
+    setEnteredPinNumbers(newNumbers)
   }
   const handlePin3Change = (e: React.ChangeEvent<HTMLInputElement>) => {
     const valid = validateEntry(e.currentTarget.value)
+    const newNumbers = [...enteredPinNumbers]
     if (!valid) {
       pin3Ref.current!.value = ''
       pin3Ref.current!.focus()
+      newNumbers[2] = null
+      newNumbers[3] = null
     } else {
       if (pin4Ref.current) {
+        newNumbers[2] = Number(e.currentTarget.value)
         pin4Ref.current.value = ''
         pin4Ref.current.focus()
       }
     }
+    setEnteredPinNumbers(newNumbers)
   }
-  const handlePin4Change = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePin4Change = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    setError('')
     const valid = validateEntry(e.currentTarget.value)
+    const newNumbers = [...enteredPinNumbers]
     if (!valid) {
       pin4Ref.current!.value = ''
+      newNumbers[3] = null
+      pin4Ref.current!.focus()
     } else {
+      newNumbers[3] = Number(e.currentTarget.value)
       const isValid =
         validateEntry(pin1Ref.current?.value) &&
         validateEntry(pin2Ref.current?.value) &&
@@ -90,14 +138,22 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
         validateEntry(e.currentTarget.value)
       if (isValid) {
         const pin = `${pin1Ref.current?.value}${pin2Ref.current?.value}${pin3Ref.current?.value}${pin4Ref.current?.value}`
-        onConfirmed(pin)
+        setEnteredPinNumbers(newNumbers)
+        if (onValidated) {
+          const authorized = await validateUserPin(pin)
+          if (authorized) {
+            onValidated?.(pin)
+            clearAll()
+          } else {
+            clearAll()
+            setError('invalid pin')
+          }
+        } else {
+          onConfirmed?.(pin)
+        }
       } else {
         setError('invalid pin')
-        pin1Ref.current!.value = ''
-        pin2Ref.current!.value = ''
-        pin3Ref.current!.value = ''
-        e.currentTarget.defaultValue = ''
-        pin1Ref.current!.focus()
+        clearAll()
       }
     }
   }
@@ -125,6 +181,7 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
               autoComplete='new-password'
               size='small'
               placeholder={''}
+              value={enteredPinNumbers[0] ?? ''}
             ></TextField>
           </form>
 
@@ -140,14 +197,12 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
               sx={{ width: 35 }}
               required
               type='password'
-              inputProps={{ maxLength: 1, inputMode: 'numeric' }}
+              slotProps={{ input: { inputMode: 'numeric' }, htmlInput: { maxLength: 1, inputMode: 'numeric' } }}
               variant='outlined'
               autoComplete='new-password'
               size='small'
               placeholder={''}
-              InputProps={{
-                autoComplete: 'new-password',
-              }}
+              value={enteredPinNumbers[1] ?? ''}
             ></TextField>
           </form>
           <Typography variant='h5' px={2}>
@@ -162,14 +217,12 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
               sx={{ width: 35 }}
               required
               type='password'
-              inputProps={{ maxLength: 1, inputMode: 'numeric' }}
+              slotProps={{ input: { inputMode: 'numeric' }, htmlInput: { maxLength: 1, inputMode: 'numeric' } }}
               variant='outlined'
               autoComplete='new-password'
               size='small'
               placeholder={''}
-              InputProps={{
-                autoComplete: 'new-password',
-              }}
+              value={enteredPinNumbers[2] ?? ''}
             ></TextField>
           </form>
           <Typography variant='h5' px={2}>
@@ -184,14 +237,12 @@ const PinInput = ({ setFocus, onConfirmed }: { setFocus?: boolean; onConfirmed: 
               sx={{ width: 35 }}
               required
               type='password'
-              inputProps={{ maxLength: 1, inputMode: 'numeric' }}
+              slotProps={{ input: { inputMode: 'numeric' }, htmlInput: { maxLength: 1, inputMode: 'numeric' } }}
               variant='outlined'
               autoComplete='new-password'
               size='small'
               placeholder={''}
-              InputProps={{
-                autoComplete: 'new-password',
-              }}
+              value={enteredPinNumbers[3] ?? ''}
             ></TextField>
           </form>
         </Box>

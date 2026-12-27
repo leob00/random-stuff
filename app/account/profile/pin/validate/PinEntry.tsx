@@ -19,7 +19,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 const PinEntry = () => {
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
   const { setProfile } = useUserController()
-  const [showPinEntry, setShowPinEntry] = useState(false)
+  const [showPinEntry, setShowPinEntry] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
