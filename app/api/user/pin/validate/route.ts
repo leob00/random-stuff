@@ -24,10 +24,6 @@ const handler = async (req: NextRequest) => {
     }
   }
 
-  //const result = weakEncrypt(enc)
-  if (isValid) {
-    return NextResponse.json(isValid)
-  }
-  return NextResponse.json('pin validation failed', { status: 403 })
+  return NextResponse.json(isValid)
 }
 export const POST = withAuth(handler)

@@ -52,8 +52,7 @@ export default async function SecretsPage() {
   await connection()
 
   const data = await getData()
-  if (data.results.length === 0) {
-  }
+
   return (
     <Box>
       <SecretsDisplay data={data} />

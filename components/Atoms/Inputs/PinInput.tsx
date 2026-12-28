@@ -1,7 +1,8 @@
 import { Alert, Box, TextField, Typography } from '@mui/material'
 import CenterStack from '../CenterStack'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { validateUserPin } from 'lib/backend/csr/nextApiWrapper'
+import ComponentLoader from '../Loaders/ComponentLoader'
 
 type EnteredPin = number | null
 
@@ -19,6 +20,7 @@ const PinInput = ({
   const pin3Ref = useRef<HTMLInputElement | null>(null)
   const pin4Ref = useRef<HTMLInputElement | null>(null)
   const [error, setError] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
   const [enteredPinNumbers, setEnteredPinNumbers] = useState<EnteredPin[]>([null, null, null, null])
 
   const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -26,35 +28,7 @@ const PinInput = ({
       e.target.select()
     }
   }
-  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setError('')
-    const missing = enteredPinNumbers.filter((m) => m === null)
-    if (missing.length > 0) {
-      setError('invalid pin')
-      clearAll()
-      return
-    }
-    const isValid =
-      validateEntry(pin1Ref.current?.value) &&
-      validateEntry(pin2Ref.current?.value) &&
-      validateEntry(pin3Ref.current?.value) &&
-      validateEntry(e.currentTarget.value)
-    if (isValid) {
-      const pin = `${pin1Ref.current?.value}${pin2Ref.current?.value}${pin3Ref.current?.value}${pin4Ref.current?.value}`
-      if (onValidated) {
-      } else {
-        onConfirmed?.(pin)
-      }
-    } else {
-      setError('invalid pin')
-      clearAll()
-      if (pin1Ref.current) {
-        pin1Ref.current.focus()
-      }
-    }
-    clearAll()
-  }
+
   const clearAll = () => {
     setEnteredPinNumbers([null, null, null, null])
     if (pin1Ref.current) {
@@ -64,8 +38,12 @@ const PinInput = ({
 
   const validateEntry = (text: any) => {
     setError('')
+    if (!text) {
+      //setError('pin must be all numbers')
+      return false
+    }
     if (isNaN(text)) {
-      setError('pin must be all numbers')
+      //setError('pin must be all numbers')
       return false
     }
     return true
@@ -140,14 +118,15 @@ const PinInput = ({
         const pin = `${pin1Ref.current?.value}${pin2Ref.current?.value}${pin3Ref.current?.value}${pin4Ref.current?.value}`
         setEnteredPinNumbers(newNumbers)
         if (onValidated) {
+          setIsLoading(true)
           const authorized = await validateUserPin(pin)
           if (authorized) {
             onValidated?.(pin)
-            clearAll()
           } else {
-            clearAll()
             setError('invalid pin')
+            clearAll()
           }
+          setIsLoading(false)
         } else {
           onConfirmed?.(pin)
         }
@@ -163,91 +142,107 @@ const PinInput = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  return (
-    <>
-      <Box>
-        <Box display={'flex'} justifyContent={'space-evenly'} alignItems={'center'}>
-          <form onSubmit={handleFormSubmit} autoComplete='off'>
-            <TextField
-              id={'pin1'}
-              onChange={handlePin1Change}
-              inputRef={pin1Ref}
-              onFocus={handleFocus}
-              sx={{ width: 35 }}
-              required
-              type='password'
-              slotProps={{ input: { inputMode: 'numeric' }, htmlInput: { maxLength: 1, inputMode: 'numeric' } }}
-              variant='outlined'
-              autoComplete='new-password'
-              size='small'
-              placeholder={''}
-              value={enteredPinNumbers[0] ?? ''}
-            ></TextField>
-          </form>
 
+  useLayoutEffect(() => {
+    return () => {
+      setIsLoading(false)
+      clearAll()
+    }
+  }, [])
+
+  return (
+    <Box minHeight={78}>
+      <Box minHeight={78}>
+        {isLoading && <ComponentLoader mt={0} />}
+        <Box display={'flex'} justifyContent={'space-evenly'} alignItems={'center'}>
+          <TextField
+            id={'pin1'}
+            onChange={handlePin1Change}
+            inputRef={pin1Ref}
+            onFocus={handleFocus}
+            sx={{ width: 35 }}
+            required
+            type='password'
+            slotProps={{
+              input: { autoComplete: 'off', autoCorrect: 'off', inputMode: 'numeric' },
+              htmlInput: { maxLength: 1, inputMode: 'numeric', autoComplete: 'off' },
+            }}
+            variant='outlined'
+            autoComplete='new-password'
+            size='small'
+            placeholder={''}
+            value={enteredPinNumbers[0] ?? ''}
+            disabled={isLoading}
+          ></TextField>
           <Typography variant='h5' px={2}>
             -
           </Typography>
-          <form onSubmit={handleFormSubmit} autoComplete='off'>
-            <TextField
-              id={'pin2'}
-              onChange={handlePin2Change}
-              inputRef={pin2Ref}
-              onFocus={handleFocus}
-              sx={{ width: 35 }}
-              required
-              type='password'
-              slotProps={{ input: { inputMode: 'numeric' }, htmlInput: { maxLength: 1, inputMode: 'numeric' } }}
-              variant='outlined'
-              autoComplete='new-password'
-              size='small'
-              placeholder={''}
-              value={enteredPinNumbers[1] ?? ''}
-            ></TextField>
-          </form>
+          <TextField
+            id={'pin2'}
+            onChange={handlePin2Change}
+            inputRef={pin2Ref}
+            onFocus={handleFocus}
+            sx={{ width: 35 }}
+            required
+            type='password'
+            slotProps={{
+              input: { autoComplete: 'off', autoCorrect: 'off', inputMode: 'numeric' },
+              htmlInput: { maxLength: 1, inputMode: 'numeric', autoComplete: 'off' },
+            }}
+            variant='outlined'
+            autoComplete='new-password'
+            size='small'
+            placeholder={''}
+            value={enteredPinNumbers[1] ?? ''}
+            disabled={isLoading}
+          ></TextField>
           <Typography variant='h5' px={2}>
             -
           </Typography>
-          <form onSubmit={handleFormSubmit} autoComplete='off'>
-            <TextField
-              id={'pin3'}
-              onChange={handlePin3Change}
-              inputRef={pin3Ref}
-              onFocus={handleFocus}
-              sx={{ width: 35 }}
-              required
-              type='password'
-              slotProps={{ input: { inputMode: 'numeric' }, htmlInput: { maxLength: 1, inputMode: 'numeric' } }}
-              variant='outlined'
-              autoComplete='new-password'
-              size='small'
-              placeholder={''}
-              value={enteredPinNumbers[2] ?? ''}
-            ></TextField>
-          </form>
+          <TextField
+            id={'pin3'}
+            onChange={handlePin3Change}
+            inputRef={pin3Ref}
+            onFocus={handleFocus}
+            sx={{ width: 35 }}
+            required
+            type='password'
+            slotProps={{
+              input: { autoComplete: 'off', autoCorrect: 'off', inputMode: 'numeric' },
+              htmlInput: { maxLength: 1, inputMode: 'numeric', autoComplete: 'off' },
+            }}
+            variant='outlined'
+            autoComplete='new-password'
+            size='small'
+            placeholder={''}
+            value={enteredPinNumbers[2] ?? ''}
+            disabled={isLoading}
+          ></TextField>
           <Typography variant='h5' px={2}>
             -
           </Typography>
-          <form onSubmit={handleFormSubmit} autoComplete='off'>
-            <TextField
-              id={'pin4'}
-              onChange={handlePin4Change}
-              inputRef={pin4Ref}
-              onFocus={handleFocus}
-              sx={{ width: 35 }}
-              required
-              type='password'
-              slotProps={{ input: { inputMode: 'numeric' }, htmlInput: { maxLength: 1, inputMode: 'numeric' } }}
-              variant='outlined'
-              autoComplete='new-password'
-              size='small'
-              placeholder={''}
-              value={enteredPinNumbers[3] ?? ''}
-            ></TextField>
-          </form>
+          <TextField
+            id={'pin4'}
+            onChange={handlePin4Change}
+            inputRef={pin4Ref}
+            onFocus={handleFocus}
+            sx={{ width: 35 }}
+            required
+            type='password'
+            slotProps={{
+              input: { autoComplete: 'off', autoCorrect: 'off', inputMode: 'numeric' },
+              htmlInput: { maxLength: 1, inputMode: 'numeric', autoComplete: 'off' },
+            }}
+            variant='outlined'
+            autoComplete='new-password'
+            size='small'
+            placeholder={''}
+            value={enteredPinNumbers[3] ?? ''}
+            disabled={isLoading}
+          ></TextField>
         </Box>
       </Box>
-      <Box minHeight={10}>
+      <Box minHeight={84}>
         {error.length > 0 && (
           <Box py={2}>
             <CenterStack>
@@ -256,7 +251,7 @@ const PinInput = ({
           </Box>
         )}
       </Box>
-    </>
+    </Box>
   )
 }
 

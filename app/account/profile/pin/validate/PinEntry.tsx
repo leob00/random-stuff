@@ -20,12 +20,10 @@ const PinEntry = () => {
   const { userProfile, isValidating: isValidatingProfile } = useProfileValidator()
   const { setProfile } = useUserController()
   const [showPinEntry, setShowPinEntry] = useState(true)
-  const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
 
   const handlePinValidated = async (pin: UserPin) => {
     if (userProfile) {
-      setIsLoading(true)
       try {
         const newProfile = { ...userProfile, pin }
         const savedProfile = await putUserProfile(newProfile)
@@ -35,22 +33,16 @@ const PinEntry = () => {
         await setProfile(newProfile)
         await revalidateSecretsPage()
         router.push('/personal/secrets')
-      } finally {
-        setIsLoading(false)
+      } catch (err) {
+        console.log(err)
       }
     }
   }
-
-  useLayoutEffect(() => {
-    return () => {
-      setIsLoading(false)
-      setShowPinEntry(false)
-    }
-  }, [])
+  const isWaiting = isValidatingProfile
 
   return (
     <Box>
-      {isLoading && <ComponentLoader />}
+      {isWaiting && <ComponentLoader />}
       {!isValidatingProfile && (
         <>
           {!userProfile && <PleaseLogin />}

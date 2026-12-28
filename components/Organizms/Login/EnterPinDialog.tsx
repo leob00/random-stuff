@@ -1,15 +1,14 @@
 'use client'
 import Close from '@mui/icons-material/Close'
 import { Box, Dialog, DialogTitle, Stack, Button, DialogContent, DialogContentText, Typography, Alert } from '@mui/material'
-import InternalLink from 'components/Atoms/Buttons/InternalLink'
+import SiteLink from 'components/app/server/Atoms/Links/SiteLink'
 import CenterStack from 'components/Atoms/CenterStack'
 import PinInput from 'components/Atoms/Inputs/PinInput'
 import ComponentLoader from 'components/Atoms/Loaders/ComponentLoader'
-import WarmupBox from 'components/Atoms/WarmupBox'
 import { CasinoBlueTransparent } from 'components/themes/mainTheme'
 import { UserPin, UserProfile } from 'lib/backend/api/aws/models/apiGatewayModels'
 import { getUtcNow } from 'lib/util/dateUtil'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
 const EnterPinDialog = ({
   show,
@@ -33,22 +32,25 @@ const EnterPinDialog = ({
     if (text.length === 4) {
       const updatedPin = { ...userProfile.pin!, lastEnterDate: getUtcNow().format() }
       setError('')
-      setIsLoading(true)
       try {
         await onConfirm(updatedPin)
       } catch (err) {
         console.error('Unable to save validated PIN', err)
         setError('unable to save pin validation. please try again.')
-        setIsLoading(false)
       }
     } else {
       setError('pin is invalid')
-      setIsLoading(false)
     }
   }
 
   useEffect(() => {
     setError('')
+  }, [])
+
+  useLayoutEffect(() => {
+    return () => {
+      setIsLoading(false)
+    }
   }, [])
 
   return (
@@ -66,21 +68,22 @@ const EnterPinDialog = ({
             </Stack>
           </DialogTitle>
           <DialogContent>
-            <DialogContentText id='alert-dialog-description' sx={{ pt: 3 }} color='primary' variant='subtitle1'>
+            <DialogContentText id='alert-dialog-description' sx={{ pt: 3 }} color='primary' variant='h5'>
               Please enter your pin.
             </DialogContentText>
             <Box py={2}>
               <Box>
-                <Typography component={'div'}>{`You will be asked to enter your pin periodically to make sure your data is protected.`}</Typography>
+                <Typography variant='body2'>{`You will be asked to enter your pin periodically to make sure your data is protected.`}</Typography>
               </Box>
             </Box>
-            <Box pb={2}>
+            {isLoading && <ComponentLoader mt={-6} />}
+            <Box pb={2} minHeight={150}>
               <CenterStack>
                 <Box pb={2}>
                   <PinInput onValidated={handleSetPin} setFocus />
                 </Box>
               </CenterStack>
-              <Box minHeight={50} pb={2}>
+              <Box>
                 {error.length > 0 && (
                   <Box py={2}>
                     <CenterStack>
@@ -88,12 +91,11 @@ const EnterPinDialog = ({
                     </CenterStack>
                   </Box>
                 )}
-                {isLoading && <ComponentLoader />}
               </Box>
-              <Box display={'flex'} gap={2} justifyContent={'center'}>
-                <Box>
-                  <InternalLink text='forgot pin' route={`/account/profile`} />
-                </Box>
+            </Box>
+            <Box display={'flex'} justifyContent={'center'}>
+              <Box pb={4}>
+                <SiteLink variant='body1' text='forgot pin' href={`/account/profile`} />
               </Box>
             </Box>
           </DialogContent>
