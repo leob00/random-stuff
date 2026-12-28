@@ -53,7 +53,7 @@ const ChatBotListItem = ({ item, onRefresh }: { item: ChatBotMessage; onRefresh?
           {!editItem ? (
             <ListHeader
               item={item}
-              text={item.content.length > 50 ? `${item.content.substring(0, 47)}...` : item.content}
+              text={item.content.length > 70 ? `${item.content.substring(0, 47)}...` : item.content}
               onClicked={handleItemClicked}
               fadeIn={false}
               onEdit={handleEditItem}
@@ -65,8 +65,13 @@ const ChatBotListItem = ({ item, onRefresh }: { item: ChatBotMessage; onRefresh?
         </Box>
       </Box>
       {!selectedItem && !editItem && (
-        <Box pl={2}>
-          <Typography variant='caption'>{dayjs(item.timestamp).format('MM/DD/YYYY hh:mm A')}</Typography>
+        <Box display={'flex'} flexDirection={'column'} gap={1}>
+          <Box pl={2}>
+            <Typography variant='caption'>{`${dayjs(item.timestamp).format('MM/DD/YYYY hh:mm A')}`}</Typography>
+          </Box>
+          <Box pl={2}>
+            <Typography variant='caption'>{`expires: ${dayjs(item.expirationTimestampUtc).format('MM/DD/YYYY hh:mm A')}`}</Typography>
+          </Box>
         </Box>
       )}
       {selectedItem && (

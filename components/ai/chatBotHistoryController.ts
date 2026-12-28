@@ -81,6 +81,7 @@ export const useChatbotHistoryController = (onRefresh?: () => void) => {
       const userMessageToSave = { ...existingUserPrompt, content: item.content, expirationTimestampUtc: expDateUtc.format() }
       saveChatHistoryItem(userMessageToSave)
       const userPromptKey: DynamoKeys = `chatbot-history[${userProfile?.username.toLowerCase()}][user][${item.conversationId}]`
+      item.expirationTimestampUtc = expDateUtc.format()
       putRecord(userPromptKey, `chatbot-history[${userProfile?.username.toLowerCase()}][user]`, item)
       onRefresh?.()
     }

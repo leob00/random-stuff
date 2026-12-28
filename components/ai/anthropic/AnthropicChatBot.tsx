@@ -77,7 +77,7 @@ const AnthropicChatBot = () => {
           for (const line of lines) {
             if (line.startsWith('usage: ')) {
               const usageData = JSON.parse(line.slice(7))
-              if (usageData.usage) {
+              if (usageData && usageData.usage) {
                 if (!usage) {
                   usage = usageData.usage
                 }
@@ -86,7 +86,7 @@ const AnthropicChatBot = () => {
             if (line.startsWith('data: ')) {
               try {
                 const data = JSON.parse(line.slice(6))
-                if (data.text) {
+                if (data.text && data.text.text) {
                   accumulatedResponse = `${accumulatedResponse}${data.text.text}`
                   setCurrentResponseText(accumulatedResponse)
                 } else if (data.done) {
