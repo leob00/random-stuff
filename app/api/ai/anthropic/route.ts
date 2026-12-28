@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
       model: string
     }
 
-    const claudeModel = 'claude-sonnet-4-5-20250929'
+    const claudeModel = 'claude-sonnet-5-6'
 
     const req: RequestBody = { message: r.userMessage.content, model: claudeModel }
 
